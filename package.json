@@ -1,0 +1,15 @@
+{
+  "name": "zootaxi-mareyam",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Сайт «ЗооТакси Мариям» — бережные поездки с питомцами по Москве, МО и межгороду",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
