@@ -464,6 +464,20 @@ ${lines}
     initInlineCalendarAdmin();
   }
 
+  // --- Floating Back-to-Top Button ---
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  if (backToTopBtn) {
+    const toggleBackToTop = () => {
+      backToTopBtn.classList.toggle('is-visible', window.scrollY > 400);
+    };
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   // --- Lightbox Dialog ---
   const lightbox = document.getElementById('lightboxDialog');
   const lightboxImg = document.getElementById('lightboxImg');
