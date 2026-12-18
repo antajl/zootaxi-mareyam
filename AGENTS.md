@@ -24,7 +24,7 @@
 
 | Факт | Значение |
 |------|----------|
-| **Public site** | Чистый статический Vite-билд → **GitHub Pages** (`deploy.yml`, push в `main`) |
+| **Public site** | Чистый статический Vite-билд → **Yandex Object Storage** (`deploy-yandex.yml`, push в `main`); GitHub Pages — резерв |
 | **Package manager** | Строго **yarn@1.22.22** (не npm) |
 | **Стек** | Vanilla HTML/CSS/JS, multi-page (`index.html` + `sticker.html`), без бэкенда и БД |
 | **SSOT данных** | `busy-dates.js` (`BUSY_DATES`), `reviews-data.js` (`PROFI_REVIEWS`/`AVITO_REVIEWS`) |
