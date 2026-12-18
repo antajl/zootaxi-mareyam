@@ -1,0 +1,34 @@
+---
+title: Ops — сборка, деплой, релиз
+domain: ops
+description: Команды, GitHub Pages деплой, правила работы с датами/отзывами как источниками данных.
+---
+
+# Ops — сборка, деплой, данные
+
+> Читать вместе с [AGENTS.md](../../AGENTS.md) и скиллами [.agents/skills/zootaxi-release/SKILL.md](../../.agents/skills/zootaxi-release/SKILL.md), [.agents/skills/zootaxi-pricing-calendar/SKILL.md](../../.agents/skills/zootaxi-pricing-calendar/SKILL.md).
+
+---
+
+## Архитектура
+
+- **Публичный сайт:** чистый статический Vite-билд (`dist/`), хостинг — **GitHub Pages** (`.github/workflows/deploy.yml`, триггер — push в `main`). Никаких серверных БД и рантаймов.
+- **Multi-page:** `index.html` (сайт) + `sticker.html` (внутренняя утилита-генератор наклейки/QR, не для публикации как страница).
+- **Package manager:** строго `yarn@1.22.22` (не npm).
+- **Вся логика клиентская** в `script.js` (~1.2k строк) + `styles.css` (~2.9k строк) — осознанный vanilla-монолит без фреймворков.
+- **`script.js` отвечает за:** калькулятор стоимости, календарь свободных/занятых дат (`BUSY_DATES`), секционный скролл, галерейную и отзывную rAF-ленты, лайтбокс, копирование контактов, формирование заявки в мессенджер.
+- **`vite.config.js`** — multi-page сборка (index + sticker).
+
+## Источники данных (SSOT)
+
+| Данные | Файл | Примечание |
+|--------|------|------------|
+| Занятые даты | `busy-dates.js` (`BUSY_DATES`, `YYYY-MM-DD`) | В dev-режиме админ-панель метит даты и сохраняет файл через File System Access API; в прод не попадает |
+| Отзывы | `reviews-data.js` (`PROFI_REVIEWS` 36, `AVITO_REVIEWS` 2) | `plus: true` = «5 с плюсом» на Профи.ру |
+| Тарифы калькулятора | `script.js` + описание в `index.html` | База 1200 ₽, 38/32/26 ₽/км по диапазонам — см. zootaxi-pricing-calendar |
+
+## Деплой и релиз
+
+- Push в `main` = автодеплой на GitHub Pages. **Push только по явному запросу владельца.**
+- Перед релизом — чеклист [.agents/skills/zootaxi-release/SKILL.md](../../.agents/skills/zootaxi-release/SKILL.md): заглушки, SEO/OG, `yarn build`, проверка 1280×800 и 390×844, `sticker.html` (дефолтный URL → домен).
+- Временные артефакты в корне (`logo-variants.html`, `header-shots*/`) в деплой не должны попадать — проверить `.gitignore`/`publicDir` при чистке.
