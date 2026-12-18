@@ -18,9 +18,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/manrope-normal-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-normal-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lora-normal-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -545,6 +546,7 @@
         </div>
 
         <div class="gallery-reel" id="gallerySlideshow">
+          <div class="gallery-reel-mask">
           <div class="gallery-reel-track" aria-hidden="true">
             <img class="gallery-reel-img" draggable="false" src="assets/trip-cane-corso-puppy.jpg" alt="Тигровый щенок на пледе в автогамаке" data-lightbox-src="assets/trip-cane-corso-puppy.jpg" data-lightbox-caption="Тигровый щенок на мягком пледе в защитном автогамаке" width="1200" height="900">
             <img class="gallery-reel-img" draggable="false" src="assets/interior-hammock.jpg" alt="Салюки перед разделительной решёткой и автогамаком" data-lightbox-src="assets/interior-hammock.jpg" data-lightbox-caption="Салюки в автогамаке и металлическая разделительная решётка" loading="lazy" width="1200" height="900">
@@ -558,6 +560,15 @@
             <img class="gallery-reel-img" draggable="false" src="assets/trip-grille-two-dogs.jpg" alt="Две собаки за металлической разделительной решёткой" data-lightbox-src="assets/trip-grille-two-dogs.jpg" data-lightbox-caption="Надёжная разделительная решётка отделяет зону пассажиров от водителя" loading="lazy" width="1200" height="900">
             <img class="gallery-reel-img" draggable="false" src="assets/trip-saluki-sleep.jpg" alt="Салюки спокойно спит на пледе в машине" data-lightbox-src="assets/trip-saluki-sleep.jpg" data-lightbox-caption="Спокойная и плавная езда — питомцы отдыхают в пути" loading="lazy" width="1200" height="900">
             <img class="gallery-reel-img" draggable="false" src="assets/trip-weimaraner-portrait.jpg" alt="Веймаранер крупным планом в салоне автомобиля" data-lightbox-src="assets/trip-weimaraner-portrait.jpg" data-lightbox-caption="Веймаранер в поездке — фотоотчёт для хозяина" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-photo-01.jpg" alt="Фото из поездки на ЗооТакси" data-lightbox-src="assets/trip-photo-01.jpg" data-lightbox-caption="Фото из поездки" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-photo-02.jpg" alt="Фото из поездки на ЗооТакси" data-lightbox-src="assets/trip-photo-02.jpg" data-lightbox-caption="Фото из поездки" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-photo-03.jpg" alt="Фото из поездки на ЗооТакси" data-lightbox-src="assets/trip-photo-03.jpg" data-lightbox-caption="Фото из поездки" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-photo-04.jpg" alt="Фото из поездки на ЗооТакси" data-lightbox-src="assets/trip-photo-04.jpg" data-lightbox-caption="Фото из поездки" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-photo-05.jpg" alt="Фото из поездки на ЗооТакси" data-lightbox-src="assets/trip-photo-05.jpg" data-lightbox-caption="Фото из поездки" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-photo-06.jpg" alt="Фото из поездки на ЗооТакси" data-lightbox-src="assets/trip-photo-06.jpg" data-lightbox-caption="Фото из поездки" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-photo-07.jpg" alt="Фото из поездки на ЗооТакси" data-lightbox-src="assets/trip-photo-07.jpg" data-lightbox-caption="Фото из поездки" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-photo-08.jpg" alt="Фото из поездки на ЗооТакси" data-lightbox-src="assets/trip-photo-08.jpg" data-lightbox-caption="Фото из поездки" loading="lazy" width="1200" height="900">
+          </div>
           </div>
         </div>
         <!-- gallery-reel-track duplicated by JS for seamless loop -->

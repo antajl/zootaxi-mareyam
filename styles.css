@@ -1519,8 +1519,13 @@ legend {
   overflow: hidden;
   background: var(--bg-muted);
   box-shadow: var(--shadow-md);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+}
+
+.gallery-reel-mask {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.2) 4%, rgba(0, 0, 0, 0.45) 7.5%, rgba(0, 0, 0, 0.7) 11%, #000 15%, #000 85%, rgba(0, 0, 0, 0.7) 89%, rgba(0, 0, 0, 0.45) 92.5%, rgba(0, 0, 0, 0.2) 96%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.2) 4%, rgba(0, 0, 0, 0.45) 7.5%, rgba(0, 0, 0, 0.7) 11%, #000 15%, #000 85%, rgba(0, 0, 0, 0.7) 89%, rgba(0, 0, 0, 0.45) 92.5%, rgba(0, 0, 0, 0.2) 96%, transparent);
 }
 
 .gallery-reel-track {
@@ -1537,7 +1542,7 @@ legend {
 
 .gallery-reel-img {
   width: 100%;
-  height: clamp(130px, 20svh, 190px);
+  height: clamp(240px, 38svh, 340px);
   object-fit: cover;
   border-radius: var(--radius-md);
   display: block;
@@ -1564,7 +1569,7 @@ legend {
   }
 
   .gallery-reel-img {
-    height: clamp(110px, 15svh, 150px);
+    height: clamp(140px, 20svh, 200px);
   }
 }
 
