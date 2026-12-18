@@ -40,9 +40,12 @@ debug-optimize-lcp, taste-skill, scroll-craft.
 ## Порядок секций (информационная архитектура — менять осознанно)
 
 ```
-hero → #order (цена/дни/заявка) → #reviews → #scenarios → #about
-     → #safety → #gallery → #faq → #contacts
+hero → #order (цена/дни/заявка, section-forest + табы) → #reviews
+     → #scenarios → #about → #safety → #gallery → #faq → #contacts
 ```
+
+`#order` — единственная «рабочая» секция: тёмно-зелёный фон, три вкладки,
+строго один экран. Подробности — `docs/decisions/002-order-block-tabs.md`.
 
 Принцип: «горячий» пользователь получает цену и форму сразу; доверие
 (отзывы → кто везёт → оборудование → реальные фото) закрывается до FAQ и
