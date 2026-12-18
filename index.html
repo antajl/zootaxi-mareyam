@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ЗооТакси Мариям — бережные поездки с питомцами по Москве, области и межгороду</title>
+  <title>ЗооТакси с Мариям — бережные поездки с питомцами по Москве, области и межгороду</title>
   <meta name="description" content="Личное зоотакси Мариям: бережная перевозка собак, кошек и других здоровых питомцев без хозяина и с сопровождением. Автогамаки, разделительная решётка, ремни фиксации, фотоотчёт.">
   <meta name="theme-color" content="#1B4332">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -11,8 +11,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="ЗооТакси Мариям">
-  <meta property="og:title" content="ЗооТакси Мариям — бережные поездки с питомцами">
+  <meta property="og:site_name" content="ЗооТакси с Мариям">
+  <meta property="og:title" content="ЗооТакси с Мариям — бережные поездки с питомцами">
   <meta property="og:description" content="Личное зоотакси на LADA Granta: 3 автогамака, разделительная решётка, ремни фиксации и фотоотчёт без хозяина. Москва, МО, дачи, аэропорты, межгород.">
   <meta property="og:image" content="assets/og-preview.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,10 +20,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
   <header class="site-header">
@@ -32,23 +33,30 @@
         <span class="brand-mark" aria-hidden="true">
           <img src="assets/logo.png" alt="" width="38" height="38">
         </span>
-        <span>ЗооТакси Мариям</span>
+        <img class="brand-logo" src="assets/brand-logo.png" alt="ЗооТакси Мариям" width="142" height="53">
       </a>
 
-      <nav aria-label="Основная навигация">
+      <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
         <ul class="nav-list">
+          <li><a href="#order">Запись</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
           <li><a href="#scenarios">Как вожу</a></li>
           <li><a href="#safety">Машина</a></li>
-          <li><a href="#calculator">Расчёт цены</a></li>
-          <li><a href="#calendar">Свободные дни</a></li>
-          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#gallery">Фотографии</a></li>
           <li><a href="#contacts">Контакты</a></li>
         </ul>
+        <a class="btn btn-primary site-nav-cta" href="#booking">Оставить заявку</a>
       </nav>
 
       <div class="header-actions">
-        <a class="header-phone" href="tel:+79777294520">+7 977 729 45 20</a>
+        <a class="header-phone" href="tel:+79777294520">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+7 977 729 45 20</span>
+        </a>
         <a class="btn btn-primary btn-sm" href="#booking">Оставить заявку</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -57,25 +65,283 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-content">
-          <h1>ЗооТакси Мариям — спокойная дорога для вашего питомца</h1>
+          <p class="hero-kicker">Привет! Я Мариям</p>
+          <h1>Возил <span class="hero-mark">козлика</span>. Повезу и вашего.</h1>
           <p class="lead">
-            Привет! Я Мариям, и я с заботой довезу вашего хвостика по Москве, области или в другой город. В моей машине всегда уютно и спокойно: беру собак любых размеров, кошек и даже необычных гостей — однажды с нами ехал маленький козлик. А если у вас не получается поехать вместе, бережно отвезу питомца сама и буду присылать фото и видео по дороге.
+            Личное зоотакси: бережно доставлю питомца по Москве, на дачу, в аэропорт или между городами — и буду присылать фото и видео по дороге.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#calculator">Записать питомца</a>
+            <a class="btn btn-primary" href="#booking">Записать питомца</a>
             <a class="btn btn-outline" href="#calendar">Свободные дни</a>
           </div>
+
+          <ul class="hero-meta">
+            <li>
+              <a href="https://profi.ru/profile/BulgadaryanMN/" target="_blank" rel="noopener noreferrer">
+                <b>★ 5,0</b> · 36 отзывов на Профи.ру
+              </a>
+            </li>
+            <li><b>5 лет</b> за рулём</li>
+            <li><b>3 автогамака</b> и разделительная решётка</li>
+          </ul>
         </div>
 
         <div class="hero-media">
-          <img src="assets/hero-zootaxi.jpg" alt="Далматин в чистом автогамаке на заднем сиденье LADA Granta" width="1000" height="1100">
+          <img src="assets/hero-dog-car.jpg" alt="Собака в автогамаке в салоне автомобиля" width="1600" height="2133">
           <div class="hero-caption">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20 6 9 17l-5-5"/>
             </svg>
             <span>LADA Granta лифтбек — подготовлена для спокойных и безопасных поездок</span>
           </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Собаки любых размеров</span>
+        <span class="marquee-item">Кошки и котята</span>
+        <span class="marquee-item">Грызуны и птицы</span>
+        <span class="marquee-item">Козлик и другие питомцы</span>
+        <span class="marquee-item">Москва и область</span>
+        <span class="marquee-item">Дачи и межгород</span>
+        <span class="marquee-item">Аэропорты за 5 минут</span>
+        <span class="marquee-item">Фотоотчёт в пути</span>
+        <span class="marquee-item">Собаки любых размеров</span>
+        <span class="marquee-item">Кошки и котята</span>
+        <span class="marquee-item">Грызуны и птицы</span>
+        <span class="marquee-item">Козлик и другие питомцы</span>
+        <span class="marquee-item">Москва и область</span>
+        <span class="marquee-item">Дачи и межгород</span>
+        <span class="marquee-item">Аэропорты за 5 минут</span>
+        <span class="marquee-item">Фотоотчёт в пути</span>
+      </div>
+      </div>
+    </section>
+
+    <section class="section section-forest" id="order">
+      <div class="container">
+        <div class="section-header">
+          <h2>Цена, свободные дни и заявка</h2>
+          <p>Сначала посчитайте примерную стоимость, затем выберите свободный день — всё выбранное автоматически соберётся в заявку.</p>
+        </div>
+
+        <div class="order-tabs" role="tablist" aria-label="Части записи">
+          <button type="button" class="order-tab is-active" id="orderTab-calc" data-order-tab="calc" role="tab" aria-selected="true">Расчёт цены</button>
+          <button type="button" class="order-tab" id="orderTab-calendar" data-order-tab="calendar" role="tab" aria-selected="false">Свободные дни</button>
+          <button type="button" class="order-tab" id="orderTab-booking" data-order-tab="booking" role="tab" aria-selected="false">Заявка</button>
+        </div>
+
+        <div class="order-grid" id="orderGrid">
+          <div class="order-block order-block--calc is-active" data-order-tab="calc" id="calculator" role="tabpanel" aria-labelledby="orderTab-calc">
+        <div class="calc-grid">
+          <div class="calc-card">
+            <form class="calc-form" id="calcForm">
+              <div class="distance-box">
+                <div class="distance-top">
+                  <label for="distanceKm">Примерное расстояние маршрута</label>
+                  <span class="km-badge" id="distanceKmValue">0 км</span>
+                </div>
+                <input type="range" id="distanceKm" name="distanceKm" min="0" max="1000" step="5" value="0">
+                <div class="km-presets" aria-label="Быстрый выбор расстояния">
+                  <button type="button" class="km-preset-btn" data-km="10">Рядом (10 км)</button>
+                  <button type="button" class="km-preset-btn" data-km="25">По Москве (25 км)</button>
+                  <button type="button" class="km-preset-btn" data-km="70">Область (70 км)</button>
+                  <button type="button" class="km-preset-btn" data-km="200">Дальняя поездка (200 км)</button>
+                </div>
+              </div>
+
+              <fieldset>
+                <legend>Формат поездки</legend>
+                <div class="option-grid option-grid--3">
+                  <label class="choice-pill">
+                    <input type="radio" name="format" value="courier" checked>
+                    <span class="choice-text">
+                      <strong>Без хозяина</strong>
+                      <small>Зоокурьер с фотоотчётом</small>
+                    </span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="format" value="with_owner">
+                    <span class="choice-text">
+                      <strong>С хозяином</strong>
+                      <small>В одну сторону</small>
+                    </span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="format" value="roundtrip">
+                    <span class="choice-text">
+                      <strong>Туда и обратно</strong>
+                      <small>С ожиданием по договорённости</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Дополнительно (по договорённости)</legend>
+                <div class="option-grid option-grid--2">
+                  <label class="choice-pill">
+                    <input type="checkbox" name="night" value="500">
+                    <span class="choice-text">
+                      <strong>Ночное время (22:00–07:00)</strong>
+                      <small>+500 ₽</small>
+                    </span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="checkbox" name="urgent" value="400">
+                    <span class="choice-text">
+                      <strong>Срочный выезд сегодня</strong>
+                      <small>+400 ₽ (если свободна)</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+
+          <aside class="summary-card" aria-live="polite">
+            <div class="summary-label">Ориентировочная стоимость</div>
+            <div class="summary-price" id="totalPrice">~ 1 200 ₽</div>
+            <ul class="summary-breakdown" id="priceBreakdown">
+              <li><span>Базовая подача машины</span><span>1 200 ₽</span></li>
+            </ul>
+            <p class="summary-note">
+              Оплата переводом, по СБП или наличными — как договоримся. В расчёте учтены километраж и амортизация.
+            </p>
+            <button type="button" class="btn btn-warm" id="applyCalcBtn">
+              Далее — выбрать свободный день
+            </button>
+          </aside>
+        </div>
+          </div>
+
+          <div class="order-block order-block--calendar" data-order-tab="calendar" id="calendar" role="tabpanel" aria-labelledby="orderTab-calendar">
+        <div class="calendar-layout">
+          <div class="calendar-card">
+            <div class="calendar-head">
+              <div class="calendar-month" id="calendarMonthLabel">Декабрь 2026</div>
+              <div class="calendar-nav">
+                <button type="button" class="btn btn-outline btn-sm" id="prevMonthBtn" aria-label="Предыдущий месяц">Назад</button>
+                <button type="button" class="btn btn-outline btn-sm" id="nextMonthBtn" aria-label="Следующий месяц">Вперёд</button>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+            </div>
+            <div class="calendar-days" id="calendarDays" role="grid" aria-label="Свободные даты"></div>
+
+            <div class="calendar-legend">
+              <span class="legend-item"><span class="legend-dot legend-dot--free"></span> Свободно</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--busy"></span> Занято / рейс</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--selected"></span> Выбрано вами</span>
+            </div>
+          </div>
+
+          <div class="calendar-info">
+            <div class="selected-date-box" aria-live="polite">
+              <strong id="selectedDateTitle">Дата пока не выбрана</strong>
+              <p id="selectedDateDesc" style="color: var(--text-secondary); font-size: 0.94rem;">
+                Нажмите на любой зелёный день в календаре — он автоматически попадёт в форму заявки.
+              </p>
+              <div style="margin-top: 14px;">
+                <button type="button" class="btn btn-primary btn-sm" id="goBookingFromCalBtn" disabled>
+                  Записаться на эту дату
+                </button>
+              </div>
+            </div>
+
+            <div class="selected-date-box">
+              <strong>Как мы договариваемся о времени</strong>
+              <p style="color: var(--text-secondary); font-size: 0.94rem;">
+                Я работаю не по жёсткому расписанию диспетчерской, а по личной договорённости. Если день отмечен свободным — почти всегда можно подобрать удобное время. Если нужно уехать срочно прямо сейчас, лучше сразу позвонить или написать в Telegram.
+              </p>
+            </div>
+          </div>
+        </div>
+          </div>
+
+          <div class="order-block order-block--booking" data-order-tab="booking" role="tabpanel" aria-labelledby="orderTab-booking">
+            <div class="booking-card" id="booking">
+              <h3>Заявка на поездку</h3>
+              <p>Опишите поездку — можно коротко, своими словами. Дата и цена из выбранного выше добавятся сами, их нельзя изменить вручную.</p>
+
+              <form class="form-grid" id="bookingForm" novalidate>
+                <div class="form-grid form-grid--2">
+                  <div class="field">
+                    <label for="clientName">Ваше имя</label>
+                    <input type="text" id="clientName" name="clientName" autocomplete="name" placeholder="Например, Анна">
+                  </div>
+                  <div class="field">
+                    <label for="clientPhone">Телефон для связи</label>
+                    <input type="tel" id="clientPhone" name="clientPhone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__">
+                  </div>
+                </div>
+
+                <div class="form-grid form-grid--2">
+                  <div class="field">
+                    <label for="routeFrom">Откуда забрать</label>
+                    <input type="text" id="routeFrom" name="routeFrom" placeholder="Адрес или метро">
+                  </div>
+                  <div class="field">
+                    <label for="routeTo">Куда везём</label>
+                    <input type="text" id="routeTo" name="routeTo" placeholder="Адрес, клиника или город">
+                  </div>
+                </div>
+
+                <div class="form-grid form-grid--2">
+                  <div class="field">
+                    <label for="tripDate">Дата и время</label>
+                    <input type="text" id="tripDate" name="tripDate" placeholder="Выберите в календаре или введите сами">
+                  </div>
+                  <div class="field">
+                    <label for="petInfo">Кто едет и особенности</label>
+                    <input type="text" id="petInfo" name="petInfo" placeholder="Собака / кошка, вес, нужна ли переноска">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="tripNotes">Комментарий</label>
+                  <p class="booking-summary" id="bookingSummary" hidden></p>
+                  <textarea id="tripNotes" name="tripNotes" placeholder="Расскажите о поездке своими словами: кто едет, что важно, во сколько удобно"></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" data-channel="telegram">Отправить в Telegram</button>
+                  <button type="submit" class="btn btn-warm" data-channel="whatsapp">Отправить в WhatsApp</button>
+                </div>
+
+                <div class="form-status" id="bookingStatus" role="status" aria-live="polite" hidden></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <h2>Отзывы владельцев</h2>
+          <p>Рейтинг 5,0 — ниже реальные отзывы по поездкам зоотакси.</p>
+        </div>
+
+        <div class="reviews-carousel" id="reviewsCarousel">
+          <div class="reviews-track">
+          </div>
+        </div>
+
+        <div class="reviews-actions">
+          <span class="reviews-badge">5,0</span>
+          <span class="reviews-total">38 отзывов</span>
+          <a class="btn btn-outline btn-sm" href="https://profi.ru/profile/BulgadaryanMN/reviews/" target="_blank" rel="noopener noreferrer">
+            Отзывы на Профи.ру
+          </a>
+          <a class="btn btn-outline btn-sm" href="https://www.avito.ru/user/b1fabec7b355bd7a7cd3380077099dad/profile#open-reviews-list" target="_blank" rel="noopener noreferrer">
+            Отзывы на Авито
+          </a>
         </div>
       </div>
     </section>
@@ -168,6 +434,55 @@
       </div>
     </section>
 
+    <section class="section section-muted" id="about">
+      <div class="container">
+        <div class="about-box">
+          <div>
+            <h2>Немного обо мне</h2>
+            <blockquote class="about-quote">
+              «У меня дома три собственные собаки, поэтому я прекрасно понимаю, как вы переживаете за своего питомца в дороге. Для меня это не просто подработка в такси — я правда люблю животных и веду машину максимально аккуратно.»
+            </blockquote>
+            <p class="lead" style="font-size: 0.98rem;">
+              Я спокойно отношусь к шерсти, слюням и волнению животного, не включаю громкую музыку и всегда остаюсь на связи, если питомец едет без вас.
+            </p>
+          </div>
+
+          <ul class="about-facts">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+              <span><strong>Опыт со сложными и крупными:</strong> спокойно вожу и маленьких кошек, и крупных собак, и даже необычных животных вроде козлика.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span><strong>Знаю Москву и область:</strong> живу здесь всю жизнь — подберу короткий путь даже в час пик и подскажу, как быстрее доехать.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>
+              </svg>
+              <span><strong>Водительский стаж 5 лет:</strong> работала водителем-экспедитором — пассажиры и животные всегда доезжали целыми.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span><strong>Фото- и видеоотчёты:</strong> при поездке без хозяина снимаю посадку, дорогу и момент передачи питомца.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+              </svg>
+              <span><strong>Ответственность за договорённости:</strong> если мы уже договорились о поездке, я её не отменяю и всегда приезжаю вовремя.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-forest" id="safety">
       <div class="container equipment-grid">
         <div class="equipment-photo">
@@ -222,149 +537,6 @@
       </div>
     </section>
 
-    <section class="section" id="calculator">
-      <div class="container">
-        <div class="section-header">
-          <h2>Примерный расчёт поездки</h2>
-          <p>Выберите примерное расстояние и формат, чтобы сориентироваться по бюджету. Окончательную цену всегда согласуем лично перед выездом.</p>
-        </div>
-
-        <div class="calc-grid">
-          <div class="calc-card">
-            <form class="calc-form" id="calcForm">
-              <div class="distance-box">
-                <div class="distance-top">
-                  <label for="distanceKm">Примерное расстояние маршрута</label>
-                  <span class="km-badge" id="distanceKmValue">0 км</span>
-                </div>
-                <input type="range" id="distanceKm" name="distanceKm" min="0" max="1000" step="5" value="0">
-                <div class="km-presets" aria-label="Быстрый выбор расстояния">
-                  <button type="button" class="km-preset-btn" data-km="10">Рядом (10 км)</button>
-                  <button type="button" class="km-preset-btn" data-km="25">По Москве (25 км)</button>
-                  <button type="button" class="km-preset-btn" data-km="70">Область (70 км)</button>
-                  <button type="button" class="km-preset-btn" data-km="200">Дальняя поездка (200 км)</button>
-                </div>
-              </div>
-
-              <fieldset>
-                <legend>Формат поездки</legend>
-                <div class="option-grid option-grid--3">
-                  <label class="choice-pill">
-                    <input type="radio" name="format" value="courier" checked>
-                    <span class="choice-text">
-                      <strong>Без хозяина</strong>
-                      <small>Зоокурьер с фотоотчётом</small>
-                    </span>
-                  </label>
-                  <label class="choice-pill">
-                    <input type="radio" name="format" value="with_owner">
-                    <span class="choice-text">
-                      <strong>С хозяином</strong>
-                      <small>В одну сторону</small>
-                    </span>
-                  </label>
-                  <label class="choice-pill">
-                    <input type="radio" name="format" value="roundtrip">
-                    <span class="choice-text">
-                      <strong>Туда и обратно</strong>
-                      <small>С ожиданием по договорённости</small>
-                    </span>
-                  </label>
-                </div>
-              </fieldset>
-
-              <fieldset>
-                <legend>Дополнительно (по договорённости)</legend>
-                <div class="option-grid option-grid--2">
-                  <label class="choice-pill">
-                    <input type="checkbox" name="night" value="500">
-                    <span class="choice-text">
-                      <strong>Ночное время (22:00–07:00)</strong>
-                      <small>+500 ₽</small>
-                    </span>
-                  </label>
-                  <label class="choice-pill">
-                    <input type="checkbox" name="urgent" value="400">
-                    <span class="choice-text">
-                      <strong>Срочный выезд сегодня</strong>
-                      <small>+400 ₽ (если свободна)</small>
-                    </span>
-                  </label>
-                </div>
-              </fieldset>
-            </form>
-          </div>
-
-          <aside class="summary-card" aria-live="polite">
-            <div class="summary-label">Ориентировочная стоимость</div>
-            <div class="summary-price" id="totalPrice">~ 1 200 ₽</div>
-            <ul class="summary-breakdown" id="priceBreakdown">
-              <li><span>Базовая подача машины</span><span>1 200 ₽</span></li>
-            </ul>
-            <p class="summary-note">
-              Оплата переводом, по СБП или наличными — как договоримся. В расчёте учтены километраж и амортизация.
-            </p>
-            <button type="button" class="btn btn-warm" id="applyCalcBtn">
-              Далее — выбрать свободный день
-            </button>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-muted" id="calendar">
-      <div class="container">
-        <div class="section-header">
-          <h2>Календарь свободных дней</h2>
-          <p>Выберите удобный свободный день, чтобы сразу подставить его в заявку. Если нужна срочная поездка на занятый или сегодняшний день — напишите, возможно, окно освободится.</p>
-        </div>
-
-        <div class="calendar-layout">
-          <div class="calendar-card">
-            <div class="calendar-head">
-              <div class="calendar-month" id="calendarMonthLabel">Декабрь 2026</div>
-              <div class="calendar-nav">
-                <button type="button" class="btn btn-outline btn-sm" id="prevMonthBtn" aria-label="Предыдущий месяц">Назад</button>
-                <button type="button" class="btn btn-outline btn-sm" id="nextMonthBtn" aria-label="Следующий месяц">Вперёд</button>
-              </div>
-            </div>
-
-            <div class="calendar-weekdays" aria-hidden="true">
-              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
-            </div>
-            <div class="calendar-days" id="calendarDays" role="grid" aria-label="Свободные даты"></div>
-
-            <div class="calendar-legend">
-              <span class="legend-item"><span class="legend-dot legend-dot--free"></span> Свободно</span>
-              <span class="legend-item"><span class="legend-dot legend-dot--busy"></span> Занято / рейс</span>
-              <span class="legend-item"><span class="legend-dot legend-dot--selected"></span> Выбрано вами</span>
-            </div>
-          </div>
-
-          <div class="calendar-info">
-            <div class="selected-date-box" aria-live="polite">
-              <strong id="selectedDateTitle">Дата пока не выбрана</strong>
-              <p id="selectedDateDesc" style="color: var(--text-secondary); font-size: 0.94rem;">
-                Нажмите на любой зелёный день в календаре — он автоматически попадёт в форму заявки.
-              </p>
-              <div style="margin-top: 14px;">
-                <button type="button" class="btn btn-primary btn-sm" id="goBookingFromCalBtn" disabled>
-                  Записаться на эту дату
-                </button>
-              </div>
-            </div>
-
-            <div class="selected-date-box">
-              <strong>Как мы договариваемся о времени</strong>
-              <p style="color: var(--text-secondary); font-size: 0.94rem;">
-                Я работаю не по жёсткому расписанию диспетчерской, а по личной договорённости. Если день отмечен свободным — почти всегда можно подобрать удобное время. Если нужно уехать срочно прямо сейчас, лучше сразу позвонить или написать в Telegram.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="gallery">
       <div class="container">
         <div class="section-header">
@@ -372,156 +544,23 @@
           <p>Реальные кадры из наших поездок — собаки разных пород, кошки в переносках и даже козлик. Нажмите на любое фото, чтобы открыть крупнее.</p>
         </div>
 
-        <div class="gallery-grid">
-          <button type="button" class="gallery-item" data-lightbox-src="assets/trip-cane-corso-puppy.jpg" data-lightbox-caption="Тигровый щенок на мягком пледе в защитном автогамаке">
-            <img src="assets/trip-cane-corso-puppy.jpg" alt="Тигровый щенок на пледе в автогамаке" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Спокойный уют на пледе в гамаке</span>
-          </button>
-
-          <button type="button" class="gallery-item" data-lightbox-src="assets/interior-hammock.jpg" data-lightbox-caption="Салюки в автогамаке и металлическая разделительная решётка">
-            <img src="assets/interior-hammock.jpg" alt="Салюки перед разделительной решёткой и автогамаком" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Автогамак и разделительная решётка</span>
-          </button>
-
-          <button type="button" class="gallery-item" data-lightbox-src="assets/cat-carrier-care.jpg" data-lightbox-caption="Перевозка кошек в переносках — аккуратно и спокойно">
-            <img src="assets/cat-carrier-care.jpg" alt="Две кошки в переносках в салоне автомобиля" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Котики в безопасных переносках</span>
-          </button>
-
-          <button type="button" class="gallery-item" data-lightbox-src="assets/trip-weimaraner-water.jpg" data-lightbox-caption="В дороге всегда есть чистая пелёнка, миска и вода">
-            <img src="assets/trip-weimaraner-water.jpg" alt="Щенок веймаранера пьёт воду из складной миски на пелёнке" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Пелёнка и свежая вода в дороге</span>
-          </button>
-
-          <button type="button" class="gallery-item" data-lightbox-src="assets/trip-goat-box.jpg" data-lightbox-caption="Возим и нестандартных пассажиров — даже козлика">
-            <img src="assets/trip-goat-box.jpg" alt="Маленький козлик едет в салоне автомобиля" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Нестандартный пассажир — козлик</span>
-          </button>
-
-          <button type="button" class="gallery-item" data-lightbox-src="assets/trip-three-shepherds.jpg" data-lightbox-caption="Три овчарки в одной поездке — места хватает всем">
-            <img src="assets/trip-three-shepherds.jpg" alt="Три овчарки в автомобиле" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Три овчарки в одной поездке</span>
-          </button>
-
-          <button type="button" class="gallery-item" data-lightbox-src="assets/trip-white-husky.jpg" data-lightbox-caption="Белая лайка в заднем автогамаке">
-            <img src="assets/trip-white-husky.jpg" alt="Белая собака с голубыми глазами в автогамаке" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Задний автогамак и шлейка</span>
-          </button>
-
-          <button type="button" class="gallery-item" data-lightbox-src="assets/trip-shepherd-muzzle.jpg" data-lightbox-caption="Крупная собака в мягком наморднике — спокойно и без стресса">
-            <img src="assets/trip-shepherd-muzzle.jpg" alt="Овчарка в мягком наморднике в салоне" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Крупные собаки в наморднике</span>
-          </button>
-
-          <button type="button" class="gallery-item" data-lightbox-src="assets/trip-griffon-front.jpg" data-lightbox-caption="Маленькие породы в отдельном боксе-гамаке на переднем сиденье">
-            <img src="assets/trip-griffon-front.jpg" alt="Гриффон в переднем автогамаке" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Бокс-гамак на переднем сиденье</span>
-          </button>
-
-          <button type="button" class="gallery-item" data-lightbox-src="assets/trip-grille-two-dogs.jpg" data-lightbox-caption="Надёжная разделительная решётка отделяет зону пассажиров от водителя">
-            <img src="assets/trip-grille-two-dogs.jpg" alt="Две собаки за металлической разделительной решёткой" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Защита за разделительной решёткой</span>
-          </button>
-
-          <button type="button" class="gallery-item" data-lightbox-src="assets/trip-saluki-sleep.jpg" data-lightbox-caption="Спокойная и плавная езда — питомцы отдыхают в пути">
-            <img src="assets/trip-saluki-sleep.jpg" alt="Салюки спокойно спит на пледе в машине" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Спокойный сон на дальней дороге</span>
-          </button>
-
-          <button type="button" class="gallery-item" data-lightbox-src="assets/trip-weimaraner-portrait.jpg" data-lightbox-caption="Веймаранер в поездке — фотоотчёт для хозяина">
-            <img src="assets/trip-weimaraner-portrait.jpg" alt="Веймаранер крупным планом в салоне автомобиля" loading="lazy" width="1200" height="900">
-            <span class="gallery-caption">Фотоотчёты для хозяина в пути</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-muted" id="about">
-      <div class="container">
-        <div class="about-box">
-          <div>
-            <h2>Немного обо мне</h2>
-            <blockquote class="about-quote">
-              «У меня дома три собственные собаки, поэтому я прекрасно понимаю, как вы переживаете за своего питомца в дороге. Для меня это не просто подработка в такси — я правда люблю животных и веду машину максимально аккуратно.»
-            </blockquote>
-            <p class="lead" style="font-size: 0.98rem;">
-              Я спокойно отношусь к шерсти, слюням и волнению животного, не включаю громкую музыку и всегда остаюсь на связи, если питомец едет без вас.
-            </p>
+        <div class="gallery-reel" id="gallerySlideshow">
+          <div class="gallery-reel-track" aria-hidden="true">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-cane-corso-puppy.jpg" alt="Тигровый щенок на пледе в автогамаке" data-lightbox-src="assets/trip-cane-corso-puppy.jpg" data-lightbox-caption="Тигровый щенок на мягком пледе в защитном автогамаке" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/interior-hammock.jpg" alt="Салюки перед разделительной решёткой и автогамаком" data-lightbox-src="assets/interior-hammock.jpg" data-lightbox-caption="Салюки в автогамаке и металлическая разделительная решётка" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/cat-carrier-care.jpg" alt="Две кошки в переносках в салоне автомобиля" data-lightbox-src="assets/cat-carrier-care.jpg" data-lightbox-caption="Перевозка кошек в переносках — аккуратно и спокойно" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-weimaraner-water.jpg" alt="Щенок веймаранера пьёт воду из складной миски на пелёнке" data-lightbox-src="assets/trip-weimaraner-water.jpg" data-lightbox-caption="В дороге всегда есть чистая пелёнка, миска и вода" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-goat-box.jpg" alt="Маленький козлик едет в салоне автомобиля" data-lightbox-src="assets/trip-goat-box.jpg" data-lightbox-caption="Возим и нестандартных пассажиров — даже козлика" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-three-shepherds.jpg" alt="Три овчарки в автомобиле" data-lightbox-src="assets/trip-three-shepherds.jpg" data-lightbox-caption="Три овчарки в одной поездке — места хватает всем" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-white-husky.jpg" alt="Белая собака с голубыми глазами в автогамаке" data-lightbox-src="assets/trip-white-husky.jpg" data-lightbox-caption="Белая лайка в заднем автогамаке" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-shepherd-muzzle.jpg" alt="Овчарка в мягком наморднике в салоне" data-lightbox-src="assets/trip-shepherd-muzzle.jpg" data-lightbox-caption="Крупная собака в мягком наморднике — спокойно и без стресса" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-griffon-front.jpg" alt="Гриффон в переднем автогамаке" data-lightbox-src="assets/trip-griffon-front.jpg" data-lightbox-caption="Маленькие породы в отдельном боксе-гамаке на переднем сиденье" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-grille-two-dogs.jpg" alt="Две собаки за металлической разделительной решёткой" data-lightbox-src="assets/trip-grille-two-dogs.jpg" data-lightbox-caption="Надёжная разделительная решётка отделяет зону пассажиров от водителя" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-saluki-sleep.jpg" alt="Салюки спокойно спит на пледе в машине" data-lightbox-src="assets/trip-saluki-sleep.jpg" data-lightbox-caption="Спокойная и плавная езда — питомцы отдыхают в пути" loading="lazy" width="1200" height="900">
+            <img class="gallery-reel-img" draggable="false" src="assets/trip-weimaraner-portrait.jpg" alt="Веймаранер крупным планом в салоне автомобиля" data-lightbox-src="assets/trip-weimaraner-portrait.jpg" data-lightbox-caption="Веймаранер в поездке — фотоотчёт для хозяина" loading="lazy" width="1200" height="900">
           </div>
-
-          <ul class="about-facts">
-            <li>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-              </svg>
-              <span><strong>Опыт со сложными и крупными:</strong> спокойно вожу и маленьких кошек, и крупных собак, и даже необычных животных вроде козлика.</span>
-            </li>
-            <li>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-              <span><strong>Фото- и видеоотчёты:</strong> при поездке без хозяина снимаю посадку, дорогу и момент передачи питомца.</span>
-            </li>
-            <li>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
-              </svg>
-              <span><strong>Ответственность за договорённости:</strong> если мы уже договорились о поездке, я её не отменяю и всегда приезжаю вовремя.</span>
-            </li>
-          </ul>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="reviews">
-      <div class="container">
-        <div class="section-header">
-          <h2>Отзывы владельцев</h2>
-          <p>В профиле на Авито уже 35 опубликованных отзывов — ниже реальные отклики по поездкам зоотакси.</p>
-        </div>
-
-        <div class="reviews-grid">
-          <button
-            type="button"
-            class="review-shot-card"
-            data-lightbox-src="assets/review-avito-1.png"
-            data-lightbox-caption="Отзыв Ксюши Пентюховой на Авито (26 декабря 2024)"
-            aria-label="Увеличить скриншот отзыва Ксюши Пентюховой с Авито"
-          >
-            <img
-              src="assets/review-avito-1.png"
-              alt="Отзыв на Авито от Ксюши Пентюховой (5 звёзд): Быстро и качественно доставлены два котика. Получатель очень доволен, котики доехали в целости и сохранности. Большое спасибо Марии за отклик!"
-              width="718"
-              height="155"
-              loading="lazy"
-            >
-          </button>
-
-          <button
-            type="button"
-            class="review-shot-card"
-            data-lightbox-src="assets/review-avito-2.png"
-            data-lightbox-caption="Отзыв Константина на Авито (26 декабря 2024)"
-            aria-label="Увеличить скриншот отзыва Константина с Авито"
-          >
-            <img
-              src="assets/review-avito-2.png"
-              alt="Отзыв на Авито от Константина (5 звёзд): Очень добрая, пунктуальная, ответственная девушка, перевозка прошла отлично) Рады были знакомству и нахождению в приятной атмосфере!"
-              width="718"
-              height="155"
-              loading="lazy"
-            >
-          </button>
-        </div>
-
-        <div class="reviews-actions">
-          <a class="btn btn-primary" href="https://www.avito.ru/user/b1fabec7b355bd7a7cd3380077099dad/profile#open-reviews-list" target="_blank" rel="noopener noreferrer">
-            Все 35 отзывов на Авито
-          </a>
-          <a class="btn btn-outline" href="#contacts">
-            Ссылка на Профи.ру — по запросу
-          </a>
-        </div>
+        <!-- gallery-reel-track duplicated by JS for seamless loop -->
       </div>
     </section>
 
@@ -599,12 +638,12 @@
     <section class="section" id="contacts">
       <div class="container">
         <div class="section-header">
-          <h2>Связаться со мной и оставить заявку</h2>
-          <p>Пишите туда, где вам удобнее — в Telegram, WhatsApp, ВКонтакте или на Авито. Можно также заполнить форму: она сама соберёт готовое сообщение.</p>
+          <h2>Связаться со мной</h2>
+          <p>Пишите туда, где вам удобнее — в Telegram, WhatsApp, ВКонтакте или на Авито. А если хотите оформить заявку — вернитесь к блоку с расчётом и календарём: форма там сама соберёт готовое сообщение.</p>
         </div>
 
-        <div class="contact-grid">
-          <div class="channels-stack">
+        <div class="contacts-body">
+        <div class="channels-stack">
             <div class="phone-box">
               <div>
                 <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">Телефон для звонков и срочных вопросов</div>
@@ -683,60 +722,37 @@
                 <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
               </svg>
             </a>
+
+            <a class="channel-card" href="https://profi.ru/profile/BulgadaryanMN/" target="_blank" rel="noopener noreferrer">
+              <div class="channel-left">
+                <span class="channel-icon channel-icon--profi" aria-hidden="true">
+                  <img src="assets/profi-icon.png" alt="" width="24" height="24">
+                </span>
+                <div>
+                  <strong>Профи.ру</strong>
+                  <span>Рейтинг 5,0 · 36 отзывов · паспорт проверен</span>
+                </div>
+              </div>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+        </div>
+
+        <div class="area-card">
+          <div class="area-map">
+            <iframe
+              src="https://www.openstreetmap.org/export/embed.html?bbox=36.0%2C54.7%2C38.6%2C56.3&layer=mapnik&marker=55.844%2C37.626"
+              loading="lazy"
+              title="Карта зоны работы: Москва и Московская область"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
-
-          <div class="booking-card" id="booking">
-            <h3>Заявка на поездку</h3>
-            <p>Опишите поездку — можно коротко, своими словами. Дата и цена из выбранного выше добавятся сами, их нельзя изменить вручную.</p>
-
-            <form class="form-grid" id="bookingForm" novalidate>
-              <div class="form-grid form-grid--2">
-                <div class="field">
-                  <label for="clientName">Ваше имя</label>
-                  <input type="text" id="clientName" name="clientName" autocomplete="name" placeholder="Например, Анна">
-                </div>
-                <div class="field">
-                  <label for="clientPhone">Телефон для связи</label>
-                  <input type="tel" id="clientPhone" name="clientPhone" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 123-45-67">
-                </div>
-              </div>
-
-              <div class="form-grid form-grid--2">
-                <div class="field">
-                  <label for="routeFrom">Откуда забрать</label>
-                  <input type="text" id="routeFrom" name="routeFrom" placeholder="Адрес или метро">
-                </div>
-                <div class="field">
-                  <label for="routeTo">Куда везём</label>
-                  <input type="text" id="routeTo" name="routeTo" placeholder="Адрес, клиника или город">
-                </div>
-              </div>
-
-              <div class="form-grid form-grid--2">
-                <div class="field">
-                  <label for="tripDate">Дата и время</label>
-                  <input type="text" id="tripDate" name="tripDate" placeholder="Выберите в календаре или введите сами">
-                </div>
-                <div class="field">
-                  <label for="petInfo">Кто едет и особенности</label>
-                  <input type="text" id="petInfo" name="petInfo" placeholder="Собака / кошка, вес, нужна ли переноска">
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="tripNotes">Комментарий</label>
-                <p class="booking-summary" id="bookingSummary" hidden></p>
-                <textarea id="tripNotes" name="tripNotes" placeholder="Расскажите о поездке своими словами: кто едет, что важно, во сколько удобно"></textarea>
-              </div>
-
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary" data-channel="telegram">Отправить в Telegram</button>
-                <button type="submit" class="btn btn-warm" data-channel="whatsapp">Отправить в WhatsApp</button>
-              </div>
-
-              <div class="form-status" id="bookingStatus" role="status" aria-live="polite" hidden></div>
-            </form>
+          <div class="area-text">
+            <h3>Зона работы</h3>
+            <p>Выезжаю по Москве и Московской области: дачи, аэропорты (Шереметьево, Домодедово, Внуково) и межгород. Точную стоимость и возможность подачи всегда считаю индивидуально.</p>
+            <p>База — север Москвы, рядом метро: Бутырская, Марьина Роща, Окружная, Петровско-Разумовская, Тимирязевская. Я живу в Москве всю жизнь и знаю город как свои пять пальцев — подберу короткий путь даже в час пик и подскажу, как быстрее доехать.</p>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -744,7 +760,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>ЗооТакси Мариям — Москва, Московская область и межгород</span>
+      <span>ЗооТакси с Мариям — Москва, Московская область и межгород</span>
       <span>Бережные поездки по предварительной записи и по договорённости</span>
     </div>
   </footer>
