@@ -391,13 +391,12 @@ import { PROFI_REVIEWS, AVITO_REVIEWS } from './reviews-data.js';
   // --- Inline Admin Mode: отметка занятых дней прямо в основном календаре (только dev-режим) ---
   function initInlineCalendarAdmin() {
     const calendarCard = document.querySelector('#calendar .calendar-card');
-    const headerActions = document.querySelector('.header-actions');
-    if (!calendarCard || !headerActions) return;
+    const calendarHead = document.querySelector('#calendar .calendar-head');
+    if (!calendarCard || !calendarHead) return;
 
     const style = document.createElement('style');
     style.textContent = `
-      .header-admin-btn{padding:6px 11px;font-size:.78rem;line-height:1.2;white-space:nowrap}
-      @media (max-width:639px){.header-inner{flex-wrap:wrap;row-gap:8px}.header-actions{gap:8px}.header-admin-btn{padding:5px 10px;font-size:.74rem}}
+      .cal-admin-btn{margin-left:8px}
       .cal-admin-bar{margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-strong);display:flex;flex-direction:column;gap:10px}
       .cal-admin-bar[hidden],.cal-admin-bar [hidden]{display:none}
       .cal-admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -408,14 +407,14 @@ import { PROFI_REVIEWS, AVITO_REVIEWS } from './reviews-data.js';
       .calendar-card--editing .cal-day:not(.cal-day--past):not(.cal-day--empty){cursor:pointer}`;
     document.head.append(style);
 
-    const headerBtn = document.createElement('button');
-    headerBtn.type = 'button';
-    headerBtn.id = 'headerAdminToggleBtn';
-    headerBtn.className = 'btn btn-outline btn-sm header-admin-btn';
-    headerBtn.setAttribute('aria-pressed', 'false');
-    headerBtn.title = 'Режим отметки занятых дней (только dev)';
-    headerBtn.textContent = 'Админка';
-    headerActions.append(headerBtn);
+    const adminBtn = document.createElement('button');
+    adminBtn.type = 'button';
+    adminBtn.id = 'calendarAdminToggleBtn';
+    adminBtn.className = 'btn btn-outline btn-sm cal-admin-btn';
+    adminBtn.setAttribute('aria-pressed', 'false');
+    adminBtn.title = 'Режим отметки занятых дней (только dev)';
+    adminBtn.textContent = 'Админка';
+    calendarHead.append(adminBtn);
 
     const bar = document.createElement('div');
     bar.className = 'cal-admin-bar';
@@ -442,24 +441,25 @@ import { PROFI_REVIEWS, AVITO_REVIEWS } from './reviews-data.js';
     }
 
     function syncAdminUi() {
-      headerBtn.setAttribute('aria-pressed', String(isAdminEditMode));
-      headerBtn.classList.toggle('btn-warm', isAdminEditMode);
-      headerBtn.classList.toggle('btn-outline', !isAdminEditMode);
-      headerBtn.textContent = isAdminEditMode ? 'Админка: ВКЛ' : 'Админка';
+      adminBtn.setAttribute('aria-pressed', String(isAdminEditMode));
+      adminBtn.classList.toggle('btn-warm', isAdminEditMode);
+      adminBtn.classList.toggle('btn-outline', !isAdminEditMode);
+      adminBtn.textContent = isAdminEditMode ? 'Админка: ВКЛ' : 'Админка';
 
       bar.hidden = !isAdminEditMode;
       calendarCard.classList.toggle('calendar-card--editing', isAdminEditMode);
       hintEl.textContent = `Кликайте по датам выше, чтобы отметить занятые дни (сейчас занято: ${BUSY_DATE_SET.size}).`;
     }
 
-    headerBtn.addEventListener('click', () => {
+    adminBtn.addEventListener('click', () => {
+      const scrollYBefore = window.scrollY;
       isAdminEditMode = !isAdminEditMode;
       setAdminStatus('');
       syncAdminUi();
       renderCalendar();
-      if (isAdminEditMode) {
-        document.getElementById('calendar')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      // Админ-бар меняет высоту карточки — возвращаем скрол,
+      // чтобы вьюпорт не прыгал (scroll anchoring)
+      requestAnimationFrame(() => window.scrollTo(0, scrollYBefore));
     });
 
     document.addEventListener('zootaxi:busy-changed', () => {

@@ -808,7 +808,7 @@ main > section:not(.hero) {
   background-color: var(--bg-forest);
   color: var(--text-on-dark-muted);
   padding-block: 14px;
-  border-block: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .marquee-track {
@@ -2576,7 +2576,10 @@ dialog::backdrop {
   }
 }
 
-/* Заголовок секции — общий .section-header, как в остальных секциях */
+/* Заголовок секции — общий .section-header, но вкладки идут сразу под ним */
+#order .section-header {
+  margin-bottom: 18px;
+}
 
 /* Переключатель панелей — сегмент-контрол */
 .order-tabs {
@@ -2994,9 +2997,8 @@ dialog::backdrop {
   }
 }
 
-/* Блок записи — табы и панель колонкой по центру секции;
-   заголовок остаётся слева, как в остальных секциях */
-.order-tabs,
+/* Блок записи — панель колонкой по центру секции;
+   заголовок и табы остаются слева, как в остальных секциях */
 #order .order-grid {
   max-width: 1040px;
   margin-inline: auto;
