@@ -31,4 +31,4 @@ verified: 2026-12-18
 | Стек | Vanilla HTML/CSS/JS, без фреймворков и бэкенда |
 | Файлы | `index.html` + `styles.css` + `script.js` + `sticker.html` (утилита) |
 | SSOT данных | `busy-dates.js`, `reviews-data.js` |
-| Dev | `yarn dev` → Vite `:5173` |
+| Dev | `yarn dev` → Vite `:5180` |

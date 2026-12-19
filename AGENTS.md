@@ -28,7 +28,7 @@
 | **Package manager** | Строго **yarn@1.22.22** (не npm) |
 | **Стек** | Vanilla HTML/CSS/JS, multi-page (`index.html` + `sticker.html`), без бэкенда и БД |
 | **SSOT данных** | `busy-dates.js` (`BUSY_DATES`), `reviews-data.js` (`PROFI_REVIEWS`/`AVITO_REVIEWS`) |
-| **Dev** | `yarn dev` → Vite `:5173`; `yarn build` → `dist/`; `yarn preview` → просмотр сборки |
+| **Dev** | `yarn dev` → Vite `:5180`; `yarn build` → `dist/`; `yarn preview` → просмотр сборки |
 | **Дизайн** | Палитра/шрифты/порядок секций — [invariants/ui-site.md](docs/invariants/ui-site.md) + `.devin/skills/zootaxi-design` |
 
 ## Universal Forbidden Rules
@@ -45,7 +45,7 @@
 ## Critical Commands
 
 ```bash
-yarn dev        # Vite dev-сервер :5173 (с админ-панелью дат)
+yarn dev        # Vite dev-сервер :5180 (с админ-панелью дат)
 yarn build      # Продакшн-сборка в dist/ (index.html + sticker.html)
 yarn preview    # Локальный просмотр собранной версии
 ```
