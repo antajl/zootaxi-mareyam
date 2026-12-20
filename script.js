@@ -23,8 +23,45 @@ import { PROFI_REVIEWS, AVITO_REVIEWS } from './reviews-data.js';
 
   let lastCalcSummaryText = '';
   let lastCalcTotal = 0;
+  let displayedCalcTotal = null;
+  let priceAnimRaf = null;
   let selectedDateIso = null;
+  let availabilityReady = false;
   const bookingSummaryEl = document.getElementById('bookingSummary');
+  const kmPresetBtns = [...document.querySelectorAll('.km-preset-btn')];
+  const calcReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function setAnimatedPrice(target) {
+    if (!totalPriceEl) return;
+    if (priceAnimRaf) {
+      cancelAnimationFrame(priceAnimRaf);
+      priceAnimRaf = null;
+    }
+    if (displayedCalcTotal === null || displayedCalcTotal === target || calcReduceMotion.matches) {
+      displayedCalcTotal = target;
+      totalPriceEl.textContent = `~ ${formatRub(target)}`;
+      return;
+    }
+    const startVal = displayedCalcTotal;
+    const diff = target - startVal;
+    const duration = 220;
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const current = startVal + diff * eased;
+      displayedCalcTotal = current;
+      totalPriceEl.textContent = `~ ${formatRub(current)}`;
+      if (p < 1) {
+        priceAnimRaf = requestAnimationFrame(step);
+      } else {
+        displayedCalcTotal = target;
+        totalPriceEl.textContent = `~ ${formatRub(target)}`;
+        priceAnimRaf = null;
+      }
+    };
+    priceAnimRaf = requestAnimationFrame(step);
+  }
 
   function formatRub(amount) {
     return `${Math.round(amount).toLocaleString('ru-RU')} ₽`;
@@ -48,6 +85,13 @@ import { PROFI_REVIEWS, AVITO_REVIEWS } from './reviews-data.js';
     if (distanceKmValue) {
       distanceKmValue.textContent = `${km} км`;
     }
+
+    const maxKm = Number(distanceKmInput.max || 1000);
+    const fillPct = maxKm > 0 ? Math.min(100, Math.max(0, (km / maxKm) * 100)) : 0;
+    distanceKmInput.style.setProperty('--range-fill', `${fillPct}%`);
+    kmPresetBtns.forEach((btn) => {
+      btn.classList.toggle('is-active', Number(btn.dataset.km) === km);
+    });
 
     const items = [];
     let total = 1200;
@@ -76,7 +120,7 @@ import { PROFI_REVIEWS, AVITO_REVIEWS } from './reviews-data.js';
     }
 
     lastCalcTotal = total;
-    totalPriceEl.textContent = `~ ${formatRub(total)}`;
+    setAnimatedPrice(total);
 
     // При срочном выезде кнопка ведёт сразу к заявке, минуя календарь
     if (applyCalcBtn) {
@@ -104,6 +148,7 @@ import { PROFI_REVIEWS, AVITO_REVIEWS } from './reviews-data.js';
 
     lastCalcSummaryText = `Предварительный расчёт (${formatName}, ${km} км): ${items.map(([l, p]) => `${l} — ${formatRub(p)}`).join('; ')}. Итого: ~ ${formatRub(total)}.`;
     updateBookingSummary();
+    if (typeof updateAvailabilityStatus === 'function') updateAvailabilityStatus();
   }
 
   function updateBookingSummary() {
@@ -182,6 +227,73 @@ import { PROFI_REVIEWS, AVITO_REVIEWS } from './reviews-data.js';
     });
   }
 
+  function selectCalendarDate(iso) {
+    selectedDateIso = iso;
+    const pretty = formatRuDate(iso);
+    if (selectedDateTitle) selectedDateTitle.textContent = `Выбран день: ${pretty}`;
+    if (selectedDateDesc) {
+      selectedDateDesc.textContent = 'День свободен для предварительной записи. Нажмите кнопку ниже, чтобы подставить дату в заявку.';
+    }
+    if (goBookingFromCalBtn) goBookingFromCalBtn.disabled = false;
+    if (tripDateInput) tripDateInput.value = pretty;
+    renderCalendar();
+    updateBookingSummary();
+  }
+
+  function findNearestFreeDate() {
+    for (let offset = 0; offset <= 90; offset++) {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+      const iso = toIsoDate(d.getFullYear(), d.getMonth(), d.getDate());
+      if (!BUSY_DATE_SET.has(iso)) {
+        return {
+          iso,
+          year: d.getFullYear(),
+          month: d.getMonth(),
+          offset,
+          shortLabel: d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
+        };
+      }
+    }
+    return null;
+  }
+
+  const heroAvailabilityEl = document.getElementById('heroAvailability');
+  const heroAvailabilityText = document.getElementById('heroAvailabilityText');
+  const summaryNextFreeEl = document.getElementById('summaryNextFree');
+  let nearestFreeDateInfo = null;
+
+  function updateAvailabilityStatus() {
+    if (!availabilityReady) return;
+    nearestFreeDateInfo = findNearestFreeDate();
+    if (heroAvailabilityEl && heroAvailabilityText) {
+      if (nearestFreeDateInfo) {
+        const msg = nearestFreeDateInfo.offset === 0
+          ? 'Сегодня свободно'
+          : nearestFreeDateInfo.offset === 1
+            ? 'Ближайшее свободное окно — завтра'
+            : `Ближайшее свободное окно — ${nearestFreeDateInfo.shortLabel}`;
+        heroAvailabilityText.textContent = msg;
+        heroAvailabilityEl.hidden = false;
+      } else {
+        heroAvailabilityEl.hidden = true;
+      }
+    }
+    if (summaryNextFreeEl) {
+      const urgentChecked = Boolean(calcForm?.querySelector('input[name="urgent"]')?.checked);
+      if (nearestFreeDateInfo && !urgentChecked) {
+        const label = nearestFreeDateInfo.offset === 0
+          ? 'Свободно уже сегодня'
+          : nearestFreeDateInfo.offset === 1
+            ? 'Ближайший свободный день — завтра'
+            : `Ближайший свободный день — ${nearestFreeDateInfo.shortLabel}`;
+        summaryNextFreeEl.textContent = label;
+        summaryNextFreeEl.hidden = false;
+      } else {
+        summaryNextFreeEl.hidden = true;
+      }
+    }
+  }
+
   function renderCalendar() {
     if (!calendarDaysEl || !calendarMonthLabel) return;
     calendarMonthLabel.textContent = `${MONTHS_RU[viewMonth]} ${viewYear}`;
@@ -245,16 +357,7 @@ import { PROFI_REVIEWS, AVITO_REVIEWS } from './reviews-data.js';
           btn.setAttribute('aria-pressed', 'true');
         }
         btn.addEventListener('click', () => {
-          selectedDateIso = iso;
-          const pretty = formatRuDate(iso);
-          if (selectedDateTitle) selectedDateTitle.textContent = `Выбран день: ${pretty}`;
-          if (selectedDateDesc) {
-            selectedDateDesc.textContent = 'День свободен для предварительной записи. Нажмите кнопку ниже, чтобы подставить дату в заявку.';
-          }
-          if (goBookingFromCalBtn) goBookingFromCalBtn.disabled = false;
-          if (tripDateInput) tripDateInput.value = pretty;
-          renderCalendar();
-          updateBookingSummary();
+          selectCalendarDate(iso);
         });
       }
 
@@ -287,11 +390,145 @@ import { PROFI_REVIEWS, AVITO_REVIEWS } from './reviews-data.js';
   });
 
   renderCalendar();
+  availabilityReady = true;
+  updateAvailabilityStatus();
+  document.addEventListener('zootaxi:busy-changed', updateAvailabilityStatus);
+
+  heroAvailabilityEl?.addEventListener('click', (e) => {
+    if (!nearestFreeDateInfo) return;
+    e.preventDefault();
+    viewYear = nearestFreeDateInfo.year;
+    viewMonth = nearestFreeDateInfo.month;
+    selectCalendarDate(nearestFreeDateInfo.iso);
+    activateOrderTab('calendar');
+    const orderIdx = SNAP_SECTIONS.indexOf(orderSection);
+    if (orderIdx !== -1) animateScrollTo(topOf(orderIdx));
+    else orderSection?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // --- Hero interactive "козлик" polaroid ---
+  const heroGoatWrap = document.getElementById('heroGoatWrap');
+  const heroGoatBtn = document.getElementById('heroGoatBtn');
+  const heroGoatCard = document.getElementById('heroGoatCard');
+  if (heroGoatWrap && heroGoatBtn && heroGoatCard) {
+    const setGoatOpen = (open) => {
+      heroGoatWrap.classList.toggle('is-open', open);
+      heroGoatBtn.setAttribute('aria-expanded', String(open));
+      heroGoatCard.setAttribute('aria-hidden', String(!open));
+    };
+    heroGoatBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setGoatOpen(!heroGoatWrap.classList.contains('is-open'));
+    });
+    heroGoatWrap.addEventListener('pointerenter', () => {
+      heroGoatCard.setAttribute('aria-hidden', 'false');
+    });
+    heroGoatWrap.addEventListener('pointerleave', () => {
+      if (!heroGoatWrap.classList.contains('is-open')) {
+        heroGoatCard.setAttribute('aria-hidden', 'true');
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (heroGoatWrap.classList.contains('is-open') && !heroGoatWrap.contains(e.target)) {
+        setGoatOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && heroGoatWrap.classList.contains('is-open')) {
+        setGoatOpen(false);
+        heroGoatBtn.focus();
+      }
+    });
+  }
+
+  // --- Safety: 3-zone LADA Granta cabin switcher ---
+  const equipmentPhotoImg = document.getElementById('equipmentPhotoImg');
+  const equipmentPhotoCaption = document.getElementById('equipmentPhotoCaption');
+  const equipmentZones = [...document.querySelectorAll('.equipment-zone')];
+  if (equipmentPhotoImg && equipmentZones.length) {
+    let swapToken = 0;
+    let preloadedZones = false;
+    const preloadZonePhotos = () => {
+      if (preloadedZones) return;
+      preloadedZones = true;
+      equipmentZones.forEach((btn) => {
+        const src = btn.getAttribute('data-zone-src');
+        if (src && src !== equipmentPhotoImg.getAttribute('src')) {
+          const im = new Image();
+          im.src = src;
+        }
+      });
+    };
+    const safetySection = document.getElementById('safety');
+    if (safetySection && 'IntersectionObserver' in window) {
+      const zoneIO = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) {
+          preloadZonePhotos();
+          zoneIO.disconnect();
+        }
+      }, { rootMargin: '200px 0px' });
+      zoneIO.observe(safetySection);
+    }
+
+    const activateZone = (btn) => {
+      preloadZonePhotos();
+      const nextSrc = btn.getAttribute('data-zone-src');
+      const nextAlt = btn.getAttribute('data-zone-alt') || '';
+      const nextCap = btn.getAttribute('data-zone-cap') || '';
+      equipmentZones.forEach((z) => {
+        const on = z === btn;
+        z.classList.toggle('is-active', on);
+        z.setAttribute('aria-pressed', String(on));
+      });
+      if (equipmentPhotoCaption) equipmentPhotoCaption.textContent = nextCap;
+      if (!nextSrc || equipmentPhotoImg.getAttribute('src') === nextSrc) return;
+      const myToken = ++swapToken;
+      equipmentPhotoImg.classList.add('is-swapping');
+      const loader = new Image();
+      loader.onload = () => {
+        if (myToken !== swapToken) return;
+        equipmentPhotoImg.src = nextSrc;
+        equipmentPhotoImg.alt = nextAlt;
+        requestAnimationFrame(() => equipmentPhotoImg.classList.remove('is-swapping'));
+      };
+      loader.onerror = () => {
+        if (myToken !== swapToken) return;
+        equipmentPhotoImg.classList.remove('is-swapping');
+      };
+      loader.src = nextSrc;
+    };
+
+    equipmentZones.forEach((btn) => {
+      btn.addEventListener('click', () => activateZone(btn));
+      btn.addEventListener('focus', () => activateZone(btn));
+      btn.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') activateZone(btn);
+      });
+    });
+  }
 
   // --- Блок записи: табы «Расчёт / Даты / Заявка» ---
   const orderSection = document.getElementById('order');
+  const orderTabsWrap = document.querySelector('.order-tabs');
   const orderTabs = [...document.querySelectorAll('.order-tab')];
   const orderBlocks = [...document.querySelectorAll('.order-block')];
+
+  const syncOrderTabIndicator = (instant = false) => {
+    if (!orderTabsWrap) return;
+    const active = orderTabs.find((t) => t.classList.contains('is-active'));
+    if (!active) return;
+    if (instant) orderTabsWrap.classList.add('no-anim');
+    const tabL = Math.max(0, active.offsetLeft - 4);
+    const tabR = Math.max(0, (orderTabsWrap.clientWidth - 4) - (active.offsetLeft + active.offsetWidth));
+    orderTabsWrap.style.setProperty('--tab-l', `${tabL}px`);
+    orderTabsWrap.style.setProperty('--tab-r', `${tabR}px`);
+    orderTabsWrap.classList.add('has-indicator');
+    if (instant) {
+      // Force layout so next switch animates smoothly
+      void orderTabsWrap.offsetWidth;
+      orderTabsWrap.classList.remove('no-anim');
+    }
+  };
 
   const activateOrderTab = (name) => {
     orderTabs.forEach((t) => {
@@ -300,7 +537,12 @@ import { PROFI_REVIEWS, AVITO_REVIEWS } from './reviews-data.js';
       t.setAttribute('aria-selected', String(on));
     });
     orderBlocks.forEach((b) => b.classList.toggle('is-active', b.dataset.orderTab === name));
+    syncOrderTabIndicator(false);
   };
+  syncOrderTabIndicator(true);
+  window.addEventListener('resize', () => syncOrderTabIndicator(true));
+  document.fonts?.ready.then(() => syncOrderTabIndicator(true));
+
   orderTabs.forEach((t) => {
     t.addEventListener('click', () => activateOrderTab(t.dataset.orderTab));
   });
@@ -544,13 +786,14 @@ ${lines}
     '.section-header',
     '.scenario-item',
     '.equipment-photo',
-    '.equipment-list',
+    '.equipment-zones',
     '.calc-card',
     '.summary-card',
     '.calendar-card',
     '.selected-date-box',
     '.gallery-reel',
-    '.about-box',
+    '.about-visual',
+    '.about-story',
     '.reviews-carousel',
     '.reviews-actions',
     '.faq-item',
@@ -571,7 +814,7 @@ ${lines}
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -16px 0px' }
     );
 
     document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => {
@@ -607,6 +850,7 @@ ${lines}
     if (!btn || !lightbox || !lightboxImg || !lightboxCaption) return;
     lightboxImg.src = btn.getAttribute('data-lightbox-src') || '';
     lightboxImg.alt = btn.getAttribute('data-lightbox-caption') || '';
+    lightboxImg.hidden = false;
     lightboxCaption.textContent = btn.getAttribute('data-lightbox-caption') || '';
     lightbox.showModal();
   });
@@ -655,19 +899,29 @@ ${lines}
       let d0 = -BT, paused = false, drag = null, dragged = false;
       const cache = new Map(); // потоковый индекс строки -> индексы фото (для возврата назад)
 
-      const makeImg = () => {
+      const makeItem = () => {
+        const fig = document.createElement('figure');
+        fig.className = 'gallery-reel-item';
         const img = document.createElement('img');
         img.className = 'gallery-reel-img';
         img.draggable = false;
-        return img;
+        const cap = document.createElement('figcaption');
+        cap.className = 'gallery-reel-cap';
+        fig.append(img, cap);
+        return fig;
       };
-      const applyPhoto = (img, pi) => {
+      const applyPhoto = (item, pi) => {
         const p = photos[pi];
-        img._pi = pi;
+        item._pi = pi;
+        const img = item.querySelector('.gallery-reel-img');
+        const cap = item.querySelector('.gallery-reel-cap');
         img.src = p.src;
         img.alt = p.alt;
-        img.setAttribute('data-lightbox-src', p.lb);
-        img.setAttribute('data-lightbox-caption', p.cap);
+        item.setAttribute('data-lightbox-src', p.lb);
+        item.setAttribute('data-lightbox-caption', p.cap);
+        if (cap) {
+          cap.textContent = p.cap && p.cap !== 'Фото из поездки' ? p.cap : '';
+        }
       };
       // Случайная строка: без повторов внутри ряда и без фото в соседнем
       // ряду рядом (своя колонка + две соседние — вертикаль и диагонали)
@@ -715,7 +969,7 @@ ${lines}
           const sources = randRow(prev);
           prev = sources;
           sources.forEach((pi) => {
-            const im = makeImg();
+            const im = makeItem();
             applyPhoto(im, pi);
             frag.appendChild(im);
           });
@@ -724,7 +978,7 @@ ${lines}
         track.appendChild(frag);
       };
       const measure = () => {
-        const first = track.querySelector('.gallery-reel-img');
+        const first = track.querySelector('.gallery-reel-item');
         if (!first) return;
         const cols = Math.max(1, getComputedStyle(track).gridTemplateColumns.split(' ').length);
         const gap = parseFloat(getComputedStyle(track).rowGap) || 0;
@@ -865,7 +1119,7 @@ ${lines}
         '</div>' +
         '<p class="review-card-text"></p>' +
         (r.photo
-          ? '<div class="review-card-photo"><img src="' + esc(r.photo) + '" alt="Фото к отзыву ' + esc(r.name) + '" loading="lazy" data-lightbox-src="' + esc(r.photo) + '" data-lightbox-caption="Фото из отзыва ' + esc(r.name) + ' на Профи.ру"></div>'
+          ? '<button type="button" class="review-card-photo" data-lightbox-src="' + esc(r.photo) + '" data-lightbox-caption="Фото из отзыва ' + esc(r.name) + ' на Профи.ру" aria-label="Открыть фото из отзыва ' + esc(r.name) + '"><img src="' + esc(r.photo) + '" alt="" loading="lazy"></button>'
           : '');
       card.querySelector('.review-card-name').textContent = r.name;
       card.querySelector('.review-card-date').textContent = r.date;
@@ -881,7 +1135,10 @@ ${lines}
     if (allCards.length) {
       // Дублируем ленту; клоны скрываем от скринридеров
       const fragment = track.cloneNode(true);
-      fragment.querySelectorAll('.review-card').forEach((c) => c.setAttribute('aria-hidden', 'true'));
+      fragment.querySelectorAll('.review-card').forEach((c) => {
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelectorAll('button, a').forEach((el) => el.setAttribute('tabindex', '-1'));
+      });
       while (fragment.firstChild) track.appendChild(fragment.firstChild);
 
       const BASE_SPEED = -44; // отрицательная = движение влево (классическая карусель)
@@ -925,7 +1182,7 @@ ${lines}
 
       carousel.addEventListener('pointerdown', (e) => {
         // Фото отзыва — не drag, а клик для лайтбокса
-        if (e.target.closest('.review-card-photo img')) return;
+        if (e.target.closest('.review-card-photo')) return;
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
         drag = { x: e.clientX, pos0: pos, samples: [] };
         dragged = false;
@@ -962,7 +1219,15 @@ ${lines}
 
   // --- Секционный скролл: колесо перелистывает блоки как слайды ---
   const SNAP_SECTIONS = [...document.querySelectorAll('main > section')];
-  const topOf = (i) => (i <= 0 ? 0 : SNAP_SECTIONS[i].offsetTop);
+  const topOf = (i) => {
+    if (i <= 0) return 0;
+    const raw = SNAP_SECTIONS[i].offsetTop;
+    if (i === SNAP_SECTIONS.length - 1) {
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      return Math.min(raw, maxScroll);
+    }
+    return raw;
+  };
 
   // Hero должен занять ровно первый экран (шапка fixed — hero начинается от верха окна,
   // её место освобождает padding-top в CSS)
@@ -987,11 +1252,11 @@ ${lines}
     const dist = clamped - startY;
     if (Math.abs(dist) < 2) return;
     snapTarget = clamped;
-    const duration = Math.min(900, 220 + Math.abs(dist) * 0.22);
+    const duration = Math.min(820, 320 + Math.abs(dist) * 0.2);
     const t0 = performance.now();
     const step = (t) => {
       const p = Math.min(1, (t - t0) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
+      const eased = p < 0.5 ? 8 * p * p * p * p : 1 - Math.pow(-2 * p + 2, 4) / 2;
       window.scrollTo({ top: startY + dist * eased, behavior: 'instant' });
       if (p < 1) {
         requestAnimationFrame(step);
@@ -1055,9 +1320,11 @@ ${lines}
     const idx = currentSectionIndex();
     const sec = SNAP_SECTIONS[idx];
     const secTop = sec.offsetTop;
-    const secBottom = secTop + sec.offsetHeight;
+    const secBottom = idx === SNAP_SECTIONS.length - 1
+      ? document.documentElement.scrollHeight
+      : secTop + sec.offsetHeight;
     const vh = window.innerHeight;
-    const lastPage = secBottom - vh - 2; // последний «экран» внутри блока (−2px запас от субпикселей)
+    const lastPage = Math.max(0, secBottom - vh - 2); // последний «экран» внутри блока (−2px запас от субпикселей)
 
     let target;
     if (idx === 0 && dir > 0) {
