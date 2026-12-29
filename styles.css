@@ -53,6 +53,8 @@
   --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
 
   --container: 1160px;
+  --header-h: 64px;
+  --mobile-bar-h: 0px;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-serif: 'Lora', Georgia, serif;
 }
@@ -646,6 +648,10 @@ p {
 
 /* Каждый блок — минимум один экран: при секционном скролле не «подглядывает» соседний.
    Hero исключён: его высота подгоняется под первый экран через JS (с marquee внутри). */
+main > section {
+  overflow-x: clip;
+}
+
 main > section:not(.hero) {
   min-height: 100vh;
   min-height: 100svh;
@@ -3826,8 +3832,82 @@ dialog[open]::backdrop {
   justify-content: center;
 }
 
-/* Mobile ergonomics: prevent iOS auto-zoom (>=16px inputs) and keep touch targets >=44px */
+/* Mobile parity: clean section-by-section blocks, zero overflow, zero awkward wrapping/truncation */
 @media (max-width: 767.98px) {
+  :root {
+    --header-h: 56px;
+    --mobile-bar-h: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+
+  html {
+    scroll-padding-top: calc(var(--header-h) + 16px);
+  }
+
+  .site-header {
+    --header-pad: 16px;
+  }
+
+  .header-inner,
+  .site-header.is-scrolled .header-inner {
+    min-height: var(--header-h);
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .brand-logo {
+    height: 38px;
+  }
+
+  .mobile-bar {
+    padding: 7px 14px calc(7px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+  }
+
+  .mobile-bar .btn {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  /* On mobile there is no side gutter; tapping .brand returns to #top */
+  .back-to-top {
+    display: none;
+  }
+
+  main > section:not(.hero) {
+    padding-top: calc(var(--header-h) + 18px);
+    padding-bottom: calc(var(--mobile-bar-h) + 18px);
+  }
+
+  .section-header {
+    margin-bottom: 16px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.42rem, 5.6vw, 1.8rem);
+    line-height: 1.14;
+  }
+
+  .section-header p {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    line-height: 1.46;
+  }
+
+  .site-footer {
+    padding-block: 20px calc(var(--mobile-bar-h) + 18px);
+    font-size: 0.84rem;
+  }
+
+  /* Mobile ergonomics: prevent iOS auto-zoom (>=16px inputs) and keep touch targets >=44px */
   .field input,
   .field textarea,
   #order .field input,
@@ -3835,13 +3915,854 @@ dialog[open]::backdrop {
     font-size: 16px;
   }
 
-  .btn-sm,
-  #order .summary-card .btn-warm,
-  #order .form-actions .btn {
+  .btn-sm {
     min-height: 44px;
   }
 
+  /* --- Hero (#top): strictly 1 screen with marquee visible above .mobile-bar --- */
+  .hero {
+    padding-top: calc(var(--header-h) + 12px);
+    padding-bottom: var(--mobile-bar-h);
+    min-height: 100svh;
+  }
+
+  .hero-grid {
+    gap: 14px;
+    align-content: space-between;
+    padding-bottom: 10px;
+  }
+
+  .hero-content {
+    padding-top: 0;
+    gap: 10px;
+  }
+
+  .hero-kicker {
+    font-size: 1.42rem;
+    margin-bottom: -6px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.85rem, 7.6vw, 2.28rem);
+    line-height: 1.08;
+  }
+
+  .hero .lead {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .hero-actions .btn {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .hero-availability {
+    font-size: 0.82rem;
+    margin-top: 0;
+  }
+
+  .hero-meta {
+    padding-top: 10px;
+    margin-top: 2px;
+    gap: 4px 16px;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .hero-media {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: clamp(128px, 21svh, 190px);
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+
+  .hero-caption {
+    position: static;
+    border-radius: 0;
+    background-color: var(--bg-forest);
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: 8px 12px;
+    font-size: 0.76rem;
+    line-height: 1.3;
+    gap: 8px;
+  }
+
+  .hero-caption span {
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .hero > .marquee {
+    position: static;
+    margin-top: auto;
+    padding-block: 9px;
+  }
+
+  .marquee-item {
+    font-size: 0.88rem;
+    gap: 24px;
+  }
+
+  /* --- #order: strictly 1 screen across all 3 tabs, zero overflow --- */
+  #order {
+    padding-top: calc(var(--header-h) + 12px);
+    padding-bottom: calc(var(--mobile-bar-h) + 10px);
+    min-height: 100svh;
+  }
+
+  #order .section-header {
+    margin-bottom: 10px;
+  }
+
+  #order .section-header h2 {
+    font-size: clamp(1.18rem, 5vw, 1.58rem);
+    line-height: 1.14;
+  }
+
+  #order .section-header p {
+    display: none;
+  }
+
+  .order-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    padding: 3px;
+    margin-bottom: 10px;
+  }
+
+  .order-tab {
+    padding: 8px 4px;
+    font-size: clamp(0.75rem, 3.3vw, 0.84rem);
+    text-align: center;
+    min-height: 36px;
+    white-space: nowrap;
+  }
+
+  /* Tab 1: Calculator */
+  #order .calc-grid {
+    gap: 8px;
+  }
+
+  #order .calc-card {
+    padding: 10px 12px;
+  }
+
+  #order .calc-form {
+    gap: 7px;
+  }
+
+  #order .calc-form legend {
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+  }
+
+  #order .distance-box {
+    padding: 8px 10px;
+    gap: 4px;
+  }
+
+  #order .distance-top {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  #order .distance-top label {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  #order .km-badge {
+    font-size: 0.9rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  #order .km-presets {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 5px;
+    padding-bottom: 0;
+  }
+
+  #order .km-preset-btn {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    font-size: 0.71rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  #order .option-grid--3,
+  #order .option-grid--2 {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  #order .choice-pill {
+    align-items: center;
+    padding: 6px 9px;
+    gap: 7px;
+  }
+
+  #order .choice-pill input {
+    margin-top: 0;
+  }
+
+  #order .choice-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 6px;
+    row-gap: 1px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  #order .choice-text strong {
+    font-size: 0.8rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  #order .choice-text small {
+    font-size: 0.71rem;
+    line-height: 1.25;
+    margin-top: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  #order .summary-card {
+    padding: 9px 12px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: 10px;
+    row-gap: 4px;
+  }
+
+  #order .summary-label {
+    grid-column: 1;
+    align-self: center;
+    font-size: 0.8rem;
+  }
+
+  #order .summary-price {
+    grid-column: 2;
+    font-size: 1.55rem;
+    margin: 0;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  #order .summary-breakdown {
+    grid-column: 1 / -1;
+    padding: 6px 0;
+    margin: 0;
+    gap: 3px;
+    font-size: 0.78rem;
+  }
+
+  #order .summary-note {
+    display: none;
+  }
+
+  #order .summary-next-free {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.76rem;
+  }
+
+  #order .summary-card .btn-warm {
+    grid-column: 1 / -1;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  /* Tab 2: Calendar */
+  #order .calendar-layout {
+    gap: 10px;
+  }
+
+  #order .calendar-card {
+    padding: 12px 14px;
+  }
+
+  #order .calendar-head {
+    gap: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  #order .calendar-month {
+    font-size: 0.96rem;
+    white-space: nowrap;
+  }
+
+  #order .calendar-nav {
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  #order .calendar-nav .btn-sm {
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
   #order .cal-day {
+    min-height: 36px;
+    font-size: 0.82rem;
+  }
+
+  #order .calendar-legend {
+    gap: 6px 12px;
+    margin-top: 8px;
+    padding-top: 8px;
+    font-size: 0.74rem;
+  }
+
+  #order .calendar-info .selected-date-box:last-child {
+    display: none;
+  }
+
+  #order .selected-date-box {
+    padding: 12px 14px;
+  }
+
+  #order .selected-date-box strong {
+    font-size: 0.92rem;
+    margin-bottom: 3px;
+  }
+
+  #order .selected-date-desc {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  #order .selected-date-action {
+    margin-top: 10px;
+  }
+
+  #order .selected-date-action .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Tab 3: Booking */
+  #order .booking-card {
+    padding: 12px 14px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #order .booking-card h3 {
+    font-size: 1.02rem;
+    margin-bottom: 8px;
+  }
+
+  #order .booking-card > p {
+    display: none;
+  }
+
+  #order .form-grid {
+    gap: 7px;
+  }
+
+  #order #bookingForm > .form-grid--2:not(:first-child) {
+    grid-template-columns: 1fr;
+  }
+
+  #order .field {
+    gap: 2px;
+  }
+
+  #order .field label {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  #order .field input,
+  #order .field textarea {
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  #order .field textarea {
+    min-height: 44px;
+  }
+
+  #order .booking-summary {
+    margin-bottom: 6px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    line-height: 1.32;
+  }
+
+  #order .form-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  #order .form-actions .btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: clamp(0.73rem, 3.2vw, 0.82rem);
+    white-space: nowrap;
+  }
+
+  /* --- #reviews: strictly 1 screen, balanced 2-row actions --- */
+  #reviews {
+    height: 100svh;
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + 16px);
+    padding-bottom: calc(var(--mobile-bar-h) + 14px);
+  }
+
+  #reviews .section-header {
+    margin-bottom: 10px;
+  }
+
+  #reviews > .reviews-carousel {
+    min-height: 0;
+    flex: 1;
+  }
+
+  #reviews .review-card {
+    width: min(320px, 82vw);
+    height: clamp(260px, 44svh, 315px);
+    padding: 16px 18px;
+  }
+
+  #reviews .review-card.has-photo {
+    padding-bottom: 84px;
+  }
+
+  #reviews .review-card-sub {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  #reviews .review-card-service {
+    font-size: 0.82rem;
+    min-width: 0;
+  }
+
+  #reviews .review-card-date {
+    font-size: 0.78rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  #reviews .reviews-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+    padding-bottom: 0;
+    align-items: center;
+  }
+
+  #reviews .reviews-badge {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  #reviews .reviews-total {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  #reviews .reviews-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 8px;
+    font-size: clamp(0.78rem, 3.4vw, 0.84rem);
+    white-space: nowrap;
+  }
+
+  /* --- #scenarios --- */
+  .scenarios-layout {
+    gap: 18px;
+  }
+
+  .scenarios-aside {
+    gap: 12px;
+  }
+
+  .aside-photo img {
+    aspect-ratio: 16 / 9;
+    object-position: center 30%;
+  }
+
+  .health-note {
+    padding: 12px 14px;
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  .scenario-item {
+    grid-template-columns: 38px 1fr;
+    gap: 12px;
+    padding-block: 14px;
+  }
+
+  .scenario-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .scenario-item h3 {
+    font-size: clamp(0.92rem, 3.9vw, 1rem);
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+
+  .scenario-item p {
+    font-size: 0.88rem;
+    line-height: 1.48;
+  }
+
+  /* --- #about --- */
+  .about-spread {
+    gap: 16px;
+  }
+
+  .about-portrait img {
+    aspect-ratio: 16 / 10;
+    object-position: 68% 18%;
+  }
+
+  .about-portrait-caption {
+    margin-top: 8px;
+    font-size: 0.78rem;
+  }
+
+  .about-story h2 {
+    font-size: clamp(1.42rem, 5.6vw, 1.8rem);
+  }
+
+  .about-quote {
+    font-size: 1.02rem;
+    line-height: 1.46;
+    margin: 12px 0 8px;
+    padding-left: 14px;
+  }
+
+  .about-signature {
+    font-size: 1.48rem;
+    margin: 0 0 10px 16px;
+  }
+
+  .about-lead {
+    font-size: 0.9rem;
+    line-height: 1.48;
+  }
+
+  .about-facts {
+    margin-top: 14px;
+  }
+
+  .about-facts li {
+    gap: 10px;
+    padding: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.44;
+  }
+
+  /* --- #safety (LADA Granta) --- */
+  .equipment-grid {
+    gap: 14px;
+  }
+
+  .equipment-photo img {
+    height: clamp(140px, 23svh, 180px);
+    aspect-ratio: auto;
+  }
+
+  .equipment-photo-cap {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+
+  #safety .section-header h2 {
+    font-size: clamp(1.36rem, 5.4vw, 1.7rem);
+  }
+
+  #safety .section-header p {
+    margin-top: 6px;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+
+  .equipment-zones {
+    margin-top: 10px;
+  }
+
+  .equipment-zone {
+    padding: 10px 10px 10px 14px;
+  }
+
+  .equipment-zone::before {
+    top: 10px;
+    bottom: 10px;
+  }
+
+  .equipment-zone strong {
+    font-size: 0.92rem;
+    margin-bottom: 2px;
+  }
+
+  .equipment-zone span {
+    font-size: 0.8rem;
+    line-height: 1.38;
+  }
+
+  .equipment-clean-note {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    line-height: 1.38;
+    gap: 8px;
+  }
+
+  /* --- #gallery: strictly 1 screen above .mobile-bar --- */
+  #gallery {
+    height: 100svh;
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + 16px);
+    padding-bottom: calc(var(--mobile-bar-h) + 12px);
+  }
+
+  #gallery .section-header {
+    margin-bottom: 10px;
+  }
+
+  #gallery .section-header h2 {
+    font-size: clamp(1.36rem, 5.3vw, 1.7rem);
+  }
+
+  #gallery .section-header p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-top: 6px;
+  }
+
+  .gallery-reel {
+    min-height: 220px;
+  }
+
+  /* --- #faq --- */
+  .faq-layout {
+    gap: 14px;
+  }
+
+  .faq-aside {
+    gap: 10px;
+  }
+
+  .faq-contact-note {
+    padding: 12px 14px;
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .faq-contact-note a {
+    margin-top: 6px;
+  }
+
+  .faq-list {
+    gap: 8px;
+  }
+
+  .faq-item summary {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    line-height: 1.32;
+    gap: 10px;
+  }
+
+  .faq-answer {
+    padding: 0 14px 12px;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  /* --- #contacts & lightbox --- */
+  #contacts .section-header {
+    margin-bottom: 14px;
+  }
+
+  #contacts .section-header p {
+    font-size: 0.86rem;
+    line-height: 1.42;
+  }
+
+  .contacts-body {
+    gap: 14px;
+  }
+
+  .channels-stack {
+    gap: 8px;
+  }
+
+  .phone-box {
+    flex-wrap: nowrap;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .phone-box > div {
+    min-width: 0;
+  }
+
+  .phone-label {
+    font-size: 0.74rem;
+    line-height: 1.25;
+  }
+
+  .phone-box a {
+    font-size: clamp(0.95rem, 4.1vw, 1.06rem);
+    white-space: nowrap;
+  }
+
+  #copyPhoneBtn {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .channel-card {
+    padding: 11px 14px;
+    gap: 10px;
+  }
+
+  .channel-left {
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .channel-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .channel-left strong {
+    font-size: 0.92rem;
+    line-height: 1.25;
+  }
+
+  .channel-left > div > span {
+    font-size: 0.8rem;
+    line-height: 1.32;
+  }
+
+  .area-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .area-map,
+  .area-map iframe {
+    min-height: 200px;
+    height: 200px;
+  }
+
+  .area-text h3 {
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+  }
+
+  .area-text p {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+
+  .area-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .lightbox-bar {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .lightbox-bar p {
+    font-size: 0.84rem;
+  }
+
+  .lightbox-bar .btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767.98px) and (max-height: 750px) {
+  #order .km-presets {
+    display: none;
+  }
+
+  #order .booking-card h3 {
+    margin-bottom: 4px;
+  }
+
+  #order .form-grid {
+    gap: 5px;
+  }
+
+  #order .field textarea {
     min-height: 38px;
+  }
+}
+
+@media (max-width: 370px) {
+  #order .choice-text strong {
+    font-size: 0.77rem;
+  }
+
+  #order .choice-text small {
+    font-size: 0.68rem;
   }
 }
