@@ -4161,24 +4161,24 @@ dialog[open]::backdrop {
 
   /* Tab 1: Calculator */
   #order .calc-grid {
-    gap: 8px;
-  }
-
-  #order .calc-card {
-    padding: 10px 12px;
-  }
-
-  #order .calc-form {
     gap: 7px;
   }
 
+  #order .calc-card {
+    padding: 8px 11px;
+  }
+
+  #order .calc-form {
+    gap: 5px;
+  }
+
   #order .calc-form legend {
-    font-size: 0.8rem;
-    margin-bottom: 4px;
+    font-size: 0.78rem;
+    margin-bottom: 3px;
   }
 
   #order .distance-box {
-    padding: 8px 10px;
+    padding: 6px 9px;
     gap: 4px;
   }
 
@@ -4188,22 +4188,31 @@ dialog[open]::backdrop {
   }
 
   #order .distance-top label {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     white-space: nowrap;
   }
 
   #order .km-badge {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
   #order .km-presets {
     display: flex;
-    flex-wrap: wrap;
-    overflow: visible;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     gap: 5px;
-    padding-bottom: 0;
+    padding-right: 20px;
+    padding-bottom: 1px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+  }
+
+  #order .km-presets::-webkit-scrollbar {
+    display: none;
   }
 
   #order .km-preset-btn {
@@ -4217,12 +4226,12 @@ dialog[open]::backdrop {
   #order .option-grid--3,
   #order .option-grid--2 {
     grid-template-columns: 1fr;
-    gap: 5px;
+    gap: 4px;
   }
 
   #order .choice-pill {
     align-items: center;
-    padding: 6px 9px;
+    padding: 5px 9px;
     gap: 7px;
   }
 
@@ -4256,23 +4265,23 @@ dialog[open]::backdrop {
   }
 
   #order .summary-card {
-    padding: 9px 12px;
+    padding: 8px 11px;
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: baseline;
     column-gap: 10px;
-    row-gap: 4px;
+    row-gap: 3px;
   }
 
   #order .summary-label {
     grid-column: 1;
     align-self: center;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   #order .summary-price {
     grid-column: 2;
-    font-size: 1.55rem;
+    font-size: 1.42rem;
     margin: 0;
     white-space: nowrap;
     text-align: right;
@@ -4280,10 +4289,11 @@ dialog[open]::backdrop {
 
   #order .summary-breakdown {
     grid-column: 1 / -1;
-    padding: 6px 0;
+    padding: 4px 0;
     margin: 0;
-    gap: 3px;
-    font-size: 0.78rem;
+    gap: 2px;
+    font-size: 0.74rem;
+    line-height: 1.25;
   }
 
   #order .summary-note {
@@ -4293,14 +4303,14 @@ dialog[open]::backdrop {
   #order .summary-next-free {
     grid-column: 1 / -1;
     margin: 0;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
   }
 
   #order .summary-card .btn-warm {
     grid-column: 1 / -1;
-    min-height: 44px;
-    padding: 8px 12px;
-    font-size: 0.86rem;
+    min-height: 40px;
+    padding: 7px 12px;
+    font-size: 0.84rem;
     white-space: nowrap;
   }
 
