@@ -1,10 +1,25 @@
-# ЗооТакси Мариям — одностраничный сайт
+# ЗооТакси с Мариям
 
-Статичный одностраничный сайт для личного зоотакси Мариям (HTML + CSS + JS, без бэкенда).
+Статичный одностраничный сайт личного зоотакси Мариям (vanilla HTML + CSS + ES-модули, сборка Vite без фреймворков и бэкенда).
 
-## Как подставить свои данные
+- **Прод:** `https://zootaxi-mariyam.website.yandexcloud.net/` (Yandex Object Storage, `.github/workflows/deploy-yandex.yml`)
+- **Резерв:** GitHub Pages (`.github/workflows/deploy.yml`)
+- **Документация и инварианты:** начните с [AGENTS.md](AGENTS.md) и [docs/MAP.md](docs/MAP.md)
 
-1. **Контакты** — замените тестовый телефон `+7 (999) 000-00-00` и ссылки `https://t.me/username_here`, `https://wa.me/79990000000`, `https://vk.com/username_here` в `index.html` и в объекте `CONTACTS` в `script.js`.
-2. **Занятые даты в календаре** — в `script.js` в списке `BUSY_DATES` просто добавляйте или удаляйте даты в формате `'YYYY-MM-DD'`. Все остальные будущие даты автоматически отображаются как свободные.
-3. **Фотографии** — замените файлы в `assets/` (`hero-zootaxi.jpg`, `interior-hammock.jpg`, `cat-carrier-care.jpg`) на реальные фотографии LADA Granta, салона с автогамаками и поездок.
-4. **Ссылка на Профи.ру** — добавьте ссылку на профиль в блоке `#reviews` в `index.html`.
+## Команды
+
+```bash
+yarn dev        # Vite dev-сервер :5280 (с inline-админкой дат внутри #calendar)
+yarn build      # Продакшн-сборка в dist/ (index.html + sticker.html)
+yarn preview    # Локальный просмотр сборки
+```
+
+## Данные и структура
+
+- `index.html` — основная страница (все секции, SEO/OG, JSON-LD)
+- `sticker.html` — внутренняя утилита генерации QR-наклейки (не публикуется в S3)
+- `script.js` + `js/` (`config.js`, `carousels.js`, `snap-scroll.js`, `calendar-admin.js`) — логика сайта
+- `styles.css` — стили и адаптив (десктоп + мобильный 1 блок = 1 экран)
+- `busy-dates.js` — список занятых дат (`BUSY_DATES`)
+- `reviews-data.js` — отзывы с Профи.ру и Авито (счётчики на сайте считаются автоматически)
+- `public/assets/` — оптимизированные WebP-изображения, `og-preview.jpg` и иконки

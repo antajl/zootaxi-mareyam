@@ -12,11 +12,11 @@ description: Команды, GitHub Pages деплой, правила рабо�
 
 ## Архитектура
 
-- **Публичный сайт:** чистый статический Vite-билд (`dist/`), хостинг — **GitHub Pages** (`.github/workflows/deploy.yml`, триггер — push в `main`). Никаких серверных БД и рантаймов.
+- **Публичный сайт:** чистый статический Vite-билд (`dist/`), основной хостинг — **Yandex Object Storage** (`.github/workflows/deploy-yandex.yml`, триггер — push в `main`), резерв — GitHub Pages (`.github/workflows/deploy.yml`). Никаких серверных БД и рантаймов.
 - **Multi-page:** `index.html` (сайт) + `sticker.html` (внутренняя утилита-генератор наклейки/QR, не для публикации как страница).
 - **Package manager:** строго `yarn@1.22.22` (не npm).
-- **Вся логика клиентская** в `script.js` (~1.2k строк) + `styles.css` (~2.9k строк) — осознанный vanilla-монолит без фреймворков.
-- **`script.js` отвечает за:** калькулятор стоимости, календарь свободных/занятых дат (`BUSY_DATES`), секционный скролл, галерейную и отзывную rAF-ленты, лайтбокс, копирование контактов, формирование заявки в мессенджер.
+- **Логика клиентская** в `script.js` + модулях `js/` (`config.js`, `carousels.js`, `snap-scroll.js`, dev-only `calendar-admin.js`) и `styles.css` — без фреймворков.
+- **Модули отвечают за:** калькулятор стоимости, календарь свободных/занятых дат (`BUSY_DATES`), секционный скролл (`js/snap-scroll.js`), галерейную и отзывную rAF-ленты (`js/carousels.js`), динамические счётчики отзывов (`js/config.js`), лайтбокс, копирование контактов, мягкую валидацию и формирование заявки в мессенджер.
 - **`vite.config.js`** — multi-page сборка (index + sticker).
 
 ## Источники данных (SSOT)
@@ -37,4 +37,6 @@ description: Команды, GitHub Pages деплой, правила рабо�
 - **DNS:** пока дефолтный `*.website.yandexcloud.net`; свой домен — отдельная задача (A/ALIAS на бакет + сертификат).
 - Push в `main` = автодеплой на Yandex Cloud. **Push только по явному запросу владельца.**
 - Перед релизом — чеклист [.agents/skills/zootaxi-release/SKILL.md](../../.agents/skills/zootaxi-release/SKILL.md): заглушки, SEO/OG, `yarn build`, проверка 1280×800 и 390×844, `sticker.html` (дефолтный URL → домен).
-- Временные артефакты в корне (`logo-variants.html`, `header-shots*/`) в деплой не должны попадать — проверить `.gitignore`/`publicDir` при чистке.
+- Временные артефакты (`header-shots*/`, `logo-variants.html`) удалены из корня и остаются в `.gitignore`.
+- **SEO:** `public/robots.txt` + `public/sitemap.xml`, `canonical`, абсолютные `og:image`/`twitter:image`, JSON-LD (`LocalBusiness` + `FAQPage`) в `index.html`.
+- **Аналитика:** слот для кода Яндекс.Метрики отмечен комментарием в `<head>` `index.html` (вставить после привязки своего домена).

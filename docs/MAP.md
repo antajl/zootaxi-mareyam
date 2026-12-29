@@ -2,7 +2,7 @@
 title: Docs Map — Agent Router
 description: Единая навигация по документации ZooTaxi Mareyam. Задача → один файл.
 confidence: stable
-verified: 2026-12-18
+verified: 2026-12-29
 ---
 
 # MAP — куда смотреть
@@ -22,13 +22,13 @@ verified: 2026-12-18
 | Любая дизайн/вёрстка-задача | [.devin/skills/zootaxi-design/SKILL.md](../.devin/skills/zootaxi-design/SKILL.md) |
 | Архитектурные решения (почему так) | [decisions/](decisions/) |
 
-## Прод-факты (проверено 2026-12-18)
+## Прод-факты (проверено 2026-12-29)
 
 | Факт | Значение |
 |------|----------|
 | Package manager | **yarn@1.22.22** |
-| Публичный сайт | Статика Vite → **GitHub Pages** (`deploy.yml`, push в `main`) |
-| Стек | Vanilla HTML/CSS/JS, без фреймворков и бэкенда |
-| Файлы | `index.html` + `styles.css` + `script.js` + `sticker.html` (утилита) |
+| Публичный сайт | Статика Vite → **Yandex Object Storage** (`deploy-yandex.yml`, push в `main`); GitHub Pages — резерв |
+| Стек | Vanilla HTML/CSS/ES-модули, без фреймворков и бэкенда |
+| Файлы | `index.html` + `styles.css` + `script.js` + `js/*` + `sticker.html` (утилита) |
 | SSOT данных | `busy-dates.js`, `reviews-data.js` |
 | Dev | `yarn dev` → Vite `:5280` |
