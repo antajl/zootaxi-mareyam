@@ -185,7 +185,7 @@
     <div class="controls">
       <div class="field">
         <label for="qrUrl">Ссылка для QR-кода (ваш будущий домен или Telegram)</label>
-        <input type="url" id="qrUrl" value="https://t.me/username_here">
+        <input type="url" id="qrUrl" value="https://zootaxi-mariyam.website.yandexcloud.net/">
       </div>
       <div class="field">
         <label for="stickerPhone">Телефон на наклейке</label>
@@ -244,7 +244,7 @@
 
     function buildQrModulesSvg(url, sizePx, fgColor, bgColor) {
       const qr = qrcode(0, 'H');
-      qr.addData(url || 'https://t.me/username_here');
+      qr.addData(url || 'https://zootaxi-mariyam.website.yandexcloud.net/');
       qr.make();
 
       const count = qr.getModuleCount();
@@ -293,7 +293,7 @@
     }
 
     function renderAll() {
-      const url = qrUrlInput.value.trim() || 'https://t.me/username_here';
+      const url = qrUrlInput.value.trim() || 'https://zootaxi-mariyam.website.yandexcloud.net/';
       const phone = stickerPhoneInput.value.trim() || '+7 (999) 000-00-00';
       const isForest = stickerThemeSelect.value === 'forest';
 
